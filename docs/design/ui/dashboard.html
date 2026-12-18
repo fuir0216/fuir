@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工作台 — 辰光Agent平台</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="dashboard">
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="dashboard.html" aria-label="辰光 Agent 平台">
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v3.4M12 17.4v3.4M3.2 12h3.4M17.4 12h3.4M5.8 5.8l2.4 2.4M15.8 15.8l2.4 2.4M18.2 5.8l-2.4 2.4M8.2 15.8l-2.4 2.4"/></svg></span>
+    <span class="brand-copy"><b>辰光 Agent</b><small>企业智能体控制台</small></span>
+  </a>
+  <div class="side-scope"><span class="scope-dot"></span><span>生产环境</span><span class="scope-code">CN-NORTH-01</span></div>
+  <nav class="side-nav" aria-label="主导航">
+    <div class="nav-label">运营</div>
+    <a class="nav-item active" href="dashboard.html" data-nav="dashboard"><span class="ic" data-icon="grid"></span><span>工作台</span></a>
+    <a class="nav-item" href="agents.html" data-nav="agents" data-perm="agent:list"><span class="ic" data-icon="bot"></span><span>Agent 管理</span></a>
+    <a class="nav-item" href="models.html" data-nav="models" data-perm="model:list"><span class="ic" data-icon="cpu"></span><span>模型管理</span></a>
+    <div class="nav-label">知识资产</div>
+    <a class="nav-item" href="prompts.html" data-nav="prompts" data-perm="prompt:list"><span class="ic" data-icon="file-text"></span><span>Prompt 管理</span></a>
+    <a class="nav-item" href="knowledge.html" data-nav="knowledge" data-perm="knowledge:list"><span class="ic" data-icon="database"></span><span>知识库</span></a>
+    <a class="nav-item" href="tools.html" data-nav="tools" data-perm="tool:list"><span class="ic" data-icon="wrench"></span><span>工具管理</span></a>
+    <div class="nav-label">观测</div>
+    <a class="nav-item" href="conversations.html" data-nav="conversations" title="V1 既有展示页：后端模块未立项，原型保留导航入口"><span class="ic" data-icon="message-square"></span><span>对话日志</span><span class="nav-tag">展示</span></a>
+    <a class="nav-item" href="analytics.html" data-nav="analytics" title="V1 既有展示页：后端模块未立项，原型保留导航入口"><span class="ic" data-icon="bar-chart"></span><span>数据统计</span><span class="nav-tag">展示</span></a>
+    <div class="nav-label">系统治理</div>
+    <a class="nav-item" href="system-users.html" data-nav="system-users" data-perm="user:list"><span class="ic" data-icon="users"></span><span>用户管理</span></a>
+    <a class="nav-item" href="system-roles.html" data-nav="system-roles" data-perm="role:list"><span class="ic" data-icon="shield"></span><span>角色管理</span></a>
+    <a class="nav-item" href="system-permissions.html" data-nav="system-permissions" data-perm="permission:list"><span class="ic" data-icon="key"></span><span>权限矩阵</span></a>
+  </nav>
+  <div class="side-status">
+    <div class="ss-line"><i></i><span>平台服务运行正常</span></div>
+    <div class="ss-meta">9 个业务模块 · 45 项权限种子</div>
+    <div class="ss-version"><span>Console v3.0</span><span>RBAC V2</span></div>
+  </div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <nav class="crumbs" aria-label="面包屑"><span>工作台</span><span class="crumb-sep">/</span><b aria-current="page">总览</b></nav>
+  <div class="topbar-spacer"></div>
+  <button class="cmd-search" type="button" data-toast="全局搜索为演示入口：可按 Agent、知识库或会话检索">
+    <span class="ic" data-icon="search"></span><span>搜索 Agent、知识库或日志</span><kbd>⌘ K</kbd>
+  </button>
+  <label class="role-select"><span>视角</span>
+    <select id="role-select" aria-label="切换演示角色">
+      <option value="admin">admin · 系统管理员</option>
+      <option value="operator">operator · 运营人员</option>
+      <option value="user">user · 普通用户</option>
+    </select>
+  </label>
+  <button class="icon-btn has-dot" type="button" aria-label="通知" title="3 条未读告警" data-toast="3 条未读告警：模型配额、Agent 成功率、知识库索引"><span class="ic" data-icon="bell"></span></button>
+  <div class="topbar-divider"></div>
+  <div class="user-chip"><span class="avatar" id="user-avatar">系</span><span class="user-meta"><b id="user-name">admin</b><small id="user-role">系统管理员 · 演示视角</small></span></div>
+  <a class="icon-btn" href="login.html" title="退出登录" aria-label="退出登录"><span class="ic" data-icon="log-out"></span></a>
+</header>
+<main class="content">
+<div class="page-head">
+  <div><h1>工作台</h1><p class="desc">周四，2026 年 12 月 18 日 · 3 个 Agent 处于活跃峰值，模型配额使用 86%，2 项指标需要关注。</p></div>
+  <div class="page-actions"><div class="seg" id="dash-range" role="group" aria-label="统计周期"><button class="on" type="button" data-range="7">近 7 天</button><button type="button" data-range="30">近 30 天</button></div><button class="btn" type="button" data-toast="已导出运行周报（演示）"><span class="ic" data-icon="download"></span>导出报表</button></div>
+</div>
+
+<section class="command-band" aria-label="核心运行指标">
+  <div class="cb-lead">
+    <span class="status-pill"><i></i>生产环境 · 运行平稳</span>
+    <h2>下午好，admin</h2>
+    <p>今日已完成 18,420 次调用，成功率 97.6%。模型配额与一项 Agent 质量指标需要关注。</p>
+  </div>
+  <div class="cb-metric"><div class="cb-label"><span class="ic" data-icon="bot"></span>Agent 总数</div><div class="cb-value">12</div><div class="cb-note"><span class="delta up">+2</span> 本月新增 · 9 个运行中</div></div>
+  <div class="cb-metric"><div class="cb-label"><span class="ic" data-icon="activity"></span>7 日调用量</div><div class="cb-value">86,420</div><div class="cb-note"><span class="delta up">↑ 12.4%</span> 环比上周</div></div>
+  <div class="cb-metric"><div class="cb-label"><span class="ic" data-icon="zap"></span>今日 Token 消耗</div><div class="cb-value">1.24<small>M</small></div><div class="cb-note"><span class="delta down">↓ 3.1%</span> 环比昨日</div></div>
+  <div class="cb-metric"><div class="cb-label"><span class="ic" data-icon="bar-chart"></span>本月费用</div><div class="cb-value">¥4,382.5</div><div class="cb-note">预算使用 68% · 余 ¥2,061</div></div>
+</section>
+
+<div class="grid-12">
+  <section class="panel span-8">
+    <div class="panel-head">
+      <div><h2 class="panel-title">调用趋势</h2><p class="panel-sub"><span id="chart-range-note">近 7 天</span> · 每日调用次数</p></div>
+      <div class="chart-kpi-row"><b>86,420</b><span>7 日累计 · 峰值 14,400</span></div>
+    </div>
+    <div class="chart-canvas"><svg class="chart-svg" viewBox="0 0 700 228" role="img" aria-label="近 7 天调用趋势折线图，峰值出现在 12 月 18 日，为 14,400 次">
+<defs><linearGradient id="callArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2b7ff0" stop-opacity="0.26"/><stop offset="100%" stop-color="#2b7ff0" stop-opacity="0.015"/></linearGradient></defs>
+<line class="baseline" x1="46" y1="186.0" x2="679" y2="186.0"/>
+<text class="axis-text mono" x="4" y="189.5">0</text>
+<line class="grid-line" x1="46" y1="144.5" x2="679" y2="144.5"/>
+<text class="axis-text mono" x="4" y="148.0">4k</text>
+<line class="grid-line" x1="46" y1="103.0" x2="679" y2="103.0"/>
+<text class="axis-text mono" x="4" y="106.5">8k</text>
+<line class="grid-line" x1="46" y1="61.5" x2="679" y2="61.5"/>
+<text class="axis-text mono" x="4" y="65.0">12k</text>
+<line class="grid-line" x1="46" y1="20.0" x2="679" y2="20.0"/>
+<text class="axis-text mono" x="4" y="23.5">16k</text>
+<line class="peak-line" x1="46" y1="36.6" x2="679" y2="36.6"/>
+<path d="M 46.0,186 L 46.0,69.4 L 151.5,63.0 L 257.0,65.2 L 362.5,56.5 L 468.0,51.5 L 573.5,63.2 L 679.0,36.6 L 679.0,186 Z" fill="url(#callArea)"/>
+<polyline class="series-line" points="46.0,69.4 151.5,63.0 257.0,65.2 362.5,56.5 468.0,51.5 573.5,63.2 679.0,36.6"/>
+<circle class="series-point" cx="46.0" cy="69.4" r="3.6"><title>12-12 · 11,240 次</title></circle>
+<text class="axis-text" x="46.0" y="207" text-anchor="middle">12-12</text>
+<circle class="series-point" cx="151.5" cy="63.0" r="3.6"><title>12-13 · 11,860 次</title></circle>
+<text class="axis-text" x="151.5" y="207" text-anchor="middle">12-13</text>
+<circle class="series-point" cx="257.0" cy="65.2" r="3.6"><title>12-14 · 11,640 次</title></circle>
+<text class="axis-text" x="257.0" y="207" text-anchor="middle">12-14</text>
+<circle class="series-point" cx="362.5" cy="56.5" r="3.6"><title>12-15 · 12,480 次</title></circle>
+<text class="axis-text" x="362.5" y="207" text-anchor="middle">12-15</text>
+<circle class="series-point" cx="468.0" cy="51.5" r="3.6"><title>12-16 · 12,960 次</title></circle>
+<text class="axis-text" x="468.0" y="207" text-anchor="middle">12-16</text>
+<circle class="series-point" cx="573.5" cy="63.2" r="3.6"><title>12-17 · 11,840 次</title></circle>
+<text class="axis-text" x="573.5" y="207" text-anchor="middle">12-17</text>
+<circle class="series-point" cx="679.0" cy="36.6" r="4.6"><title>12-18 · 14,400 次</title></circle>
+<text class="axis-text" x="679.0" y="207" text-anchor="middle">12-18</text>
+</svg></div>
+    <div class="chart-legend"><span><i class="lg-blue"></i>调用次数</span><span><i class="lg-pale"></i>12-18 峰值 14,400</span><span class="muted">工作台统计接口为 PRD §十 已知缺口，当前为原型演示数据</span></div>
+  </section>
+  <section class="panel span-4">
+    <div class="panel-head"><div><h2 class="panel-title">资源水位</h2><p class="panel-sub">配额与容量 · 实时快照</p></div><span class="badge b-info">2 项平稳</span></div>
+    <div class="res-list">
+      <div class="res-row"><div class="res-head"><span>向量库</span><span>1.2 / 4 TB · 30%</span></div><div class="meter"><i class="w-30"></i></div></div>
+      <div class="res-row"><div class="res-head"><span>对象存储</span><span>320 / 2 TB · 16%</span></div><div class="meter"><i class="w-16"></i></div></div>
+      <div class="res-row"><div class="res-head"><span>模型配额（月）</span><span>86 / 100 M · 86%</span></div><div class="meter"><i class="warn w-86"></i></div></div>
+      <div class="res-row"><div class="res-head"><span>并发槽位</span><span>42 / 64 · 66%</span></div><div class="meter"><i class="w-66"></i></div></div>
+    </div>
+    <div class="res-note"><span class="ic" data-icon="alert-triangle"></span><span>模型配额预计 <b>6 天后</b>达到 100%，建议提前扩容或切换默认模型。</span></div>
+  </section>
+</div>
+
+<div class="grid-12">
+  <section class="panel span-8">
+    <div class="panel-head"><div><h2 class="panel-title">Agent 调用排行</h2><p class="panel-sub">近 7 天调用量 Top 5</p></div><a class="link" href="agents.html">全部 Agent <span class="ic ic-sm" data-icon="chevron-right"></span></a></div>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>Agent</th><th>7 日调用</th><th>成功率</th><th>状态</th><th class="right">操作</th></tr></thead>
+        <tbody>
+<tr>
+  <td><div class="name-with-avatar"><span class="agent-avatar tone"><span class="ic" data-icon="bot"></span></span><span class="cell-stack"><span class="cell-title">智能客服助手</span><span class="cell-desc">客服 · 对话型 · DeepSeek-V3</span></span></div></td>
+  <td class="num">31,204</td><td class="num">98.6%</td>
+  <td><span class="badge b-ok"><span class="dot"></span>运行中</span></td>
+  <td class="right"><a class="btn btn-ghost btn-sm" href="agents.html">查看</a></td>
+</tr><tr>
+  <td><div class="name-with-avatar"><span class="agent-avatar tone-cyan"><span class="ic" data-icon="file-text"></span></span><span class="cell-stack"><span class="cell-title">合同审查助手</span><span class="cell-desc">法务 · 分析型 · GLM-4-Plus</span></span></div></td>
+  <td class="num">18,915</td><td class="num">97.2%</td>
+  <td><span class="badge b-ok"><span class="dot"></span>运行中</span></td>
+  <td class="right"><a class="btn btn-ghost btn-sm" href="agents.html">查看</a></td>
+</tr><tr>
+  <td><div class="name-with-avatar"><span class="agent-avatar tone-teal"><span class="ic" data-icon="bar-chart"></span></span><span class="cell-stack"><span class="cell-title">数据分析师</span><span class="cell-desc">分析 · 分析型 · DeepSeek-R1</span></span></div></td>
+  <td class="num">14,302</td><td class="num">99.1%</td>
+  <td><span class="badge b-ok"><span class="dot"></span>运行中</span></td>
+  <td class="right"><a class="btn btn-ghost btn-sm" href="agents.html">查看</a></td>
+</tr><tr>
+  <td><div class="name-with-avatar"><span class="agent-avatar tone-slate"><span class="ic" data-icon="edit"></span></span><span class="cell-stack"><span class="cell-title">营销文案生成</span><span class="cell-desc">内容 · 创作型 · GLM-4-Plus</span></span></div></td>
+  <td class="num">11,087</td><td class="num">95.8%</td>
+  <td><span class="badge b-warn"><span class="dot"></span>降级</span></td>
+  <td class="right"><a class="btn btn-ghost btn-sm" href="agents.html">查看</a></td>
+</tr><tr>
+  <td><div class="name-with-avatar"><span class="agent-avatar "><span class="ic" data-icon="layers"></span></span><span class="cell-stack"><span class="cell-title">工单分派助手</span><span class="cell-desc">客服 · 工具型 · Qwen-Max</span></span></div></td>
+  <td class="num">8,640</td><td class="num">96.4%</td>
+  <td><span class="badge b-ok"><span class="dot"></span>运行中</span></td>
+  <td class="right"><a class="btn btn-ghost btn-sm" href="agents.html">查看</a></td>
+</tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="foot-note"><span>成功率低于 96% 持续 10 分钟触发降级与告警</span><a class="link" href="analytics.html">查看效果评估</a></div>
+  </section>
+  <section class="panel span-4">
+    <div class="panel-head"><div><h2 class="panel-title">需要关注</h2><p class="panel-sub">告警与运行提示</p></div><span class="badge b-warn">3 条</span></div>
+    <div class="attention-list">
+      <div class="attention-item"><span class="att-icon"><span class="ic" data-icon="alert-triangle"></span></span><div><div class="att-title">模型配额使用达 86%</div><div class="att-desc">GLM-4-Plus 与 DeepSeek-V3 合计配额预计 <b>6 天</b>后用尽，建议提前扩容。</div></div></div>
+      <div class="attention-item"><span class="att-icon"><span class="ic" data-icon="activity"></span></span><div><div class="att-title">「营销文案生成」成功率 95.8%</div><div class="att-desc">低于阈值 <b>96%</b> 并持续 10 分钟，已临时降级至 GLM-4-Plus。</div></div></div>
+      <div class="attention-item"><span class="att-icon info"><span class="ic" data-icon="layers"></span></span><div><div class="att-title">知识库「合同范本库」索引中</div><div class="att-desc">已解析 <b>32 / 42</b> 个文档，预计 11:05 完成向量化。</div></div></div>
+    </div>
+    <div class="subhead"><span>最近动态</span><a class="link" href="conversations.html">查看日志</a></div>
+    <div class="feed-list">
+      <div class="feed-item"><time>09:31</time><span><b>admin</b> 发布 Agent 新版本「合同审查助手 v3.1」</span></div>
+      <div class="feed-item"><time>08:57</time><span><b>operator</b> 创建 Prompt 草稿「工单分类路由 v1」</span></div>
+      <div class="feed-item"><time>08:12</time><span><b>operator</b> 上传知识库文档「API 接入说明.pdf」</span></div>
+    </div>
+  </section>
+</div>
+</main>
+</div>
+</div>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

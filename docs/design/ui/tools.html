@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工具管理 — 辰光Agent平台</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="tools">
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="dashboard.html" aria-label="辰光 Agent 平台">
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v3.4M12 17.4v3.4M3.2 12h3.4M17.4 12h3.4M5.8 5.8l2.4 2.4M15.8 15.8l2.4 2.4M18.2 5.8l-2.4 2.4M8.2 15.8l-2.4 2.4"/></svg></span>
+    <span class="brand-copy"><b>辰光 Agent</b><small>企业智能体控制台</small></span>
+  </a>
+  <div class="side-scope"><span class="scope-dot"></span><span>生产环境</span><span class="scope-code">CN-NORTH-01</span></div>
+  <nav class="side-nav" aria-label="主导航">
+    <div class="nav-label">运营</div>
+    <a class="nav-item" href="dashboard.html" data-nav="dashboard"><span class="ic" data-icon="grid"></span><span>工作台</span></a>
+    <a class="nav-item" href="agents.html" data-nav="agents" data-perm="agent:list"><span class="ic" data-icon="bot"></span><span>Agent 管理</span></a>
+    <a class="nav-item" href="models.html" data-nav="models" data-perm="model:list"><span class="ic" data-icon="cpu"></span><span>模型管理</span></a>
+    <div class="nav-label">知识资产</div>
+    <a class="nav-item" href="prompts.html" data-nav="prompts" data-perm="prompt:list"><span class="ic" data-icon="file-text"></span><span>Prompt 管理</span></a>
+    <a class="nav-item" href="knowledge.html" data-nav="knowledge" data-perm="knowledge:list"><span class="ic" data-icon="database"></span><span>知识库</span></a>
+    <a class="nav-item active" href="tools.html" data-nav="tools" data-perm="tool:list"><span class="ic" data-icon="wrench"></span><span>工具管理</span></a>
+    <div class="nav-label">观测</div>
+    <a class="nav-item" href="conversations.html" data-nav="conversations" title="V1 既有展示页：后端模块未立项，原型保留导航入口"><span class="ic" data-icon="message-square"></span><span>对话日志</span><span class="nav-tag">展示</span></a>
+    <a class="nav-item" href="analytics.html" data-nav="analytics" title="V1 既有展示页：后端模块未立项，原型保留导航入口"><span class="ic" data-icon="bar-chart"></span><span>数据统计</span><span class="nav-tag">展示</span></a>
+    <div class="nav-label">系统治理</div>
+    <a class="nav-item" href="system-users.html" data-nav="system-users" data-perm="user:list"><span class="ic" data-icon="users"></span><span>用户管理</span></a>
+    <a class="nav-item" href="system-roles.html" data-nav="system-roles" data-perm="role:list"><span class="ic" data-icon="shield"></span><span>角色管理</span></a>
+    <a class="nav-item" href="system-permissions.html" data-nav="system-permissions" data-perm="permission:list"><span class="ic" data-icon="key"></span><span>权限矩阵</span></a>
+  </nav>
+  <div class="side-status">
+    <div class="ss-line"><i></i><span>平台服务运行正常</span></div>
+    <div class="ss-meta">9 个业务模块 · 45 项权限种子</div>
+    <div class="ss-version"><span>Console v3.0</span><span>RBAC V2</span></div>
+  </div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <nav class="crumbs" aria-label="面包屑"><span>资源</span><span class="crumb-sep">/</span><b aria-current="page">工具管理</b></nav>
+  <div class="topbar-spacer"></div>
+  <button class="cmd-search" type="button" data-toast="全局搜索为演示入口：可按 Agent、知识库或会话检索">
+    <span class="ic" data-icon="search"></span><span>搜索 Agent、知识库或日志</span><kbd>⌘ K</kbd>
+  </button>
+  <label class="role-select"><span>视角</span>
+    <select id="role-select" aria-label="切换演示角色">
+      <option value="admin">admin · 系统管理员</option>
+      <option value="operator">operator · 运营人员</option>
+      <option value="user">user · 普通用户</option>
+    </select>
+  </label>
+  <button class="icon-btn has-dot" type="button" aria-label="通知" title="3 条未读告警" data-toast="3 条未读告警：模型配额、Agent 成功率、知识库索引"><span class="ic" data-icon="bell"></span></button>
+  <div class="topbar-divider"></div>
+  <div class="user-chip"><span class="avatar" id="user-avatar">系</span><span class="user-meta"><b id="user-name">admin</b><small id="user-role">系统管理员 · 演示视角</small></span></div>
+  <a class="icon-btn" href="login.html" title="退出登录" aria-label="退出登录"><span class="ic" data-icon="log-out"></span></a>
+</header>
+<main class="content">
+<div class="page-head">
+  <div><h1>工具管理</h1><p class="desc">注册 HTTP API、函数与 SQL 工具，为 Agent 扩展可审计的执行能力。</p></div>
+  <div class="page-actions"><button class="btn btn-primary" type="button" data-perm="tool:create" data-toast="注册工具为演示操作（tool:create）"><span class="ic" data-icon="plus"></span>注册工具</button></div>
+</div>
+<section class="metric-row" aria-label="关键指标">
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="wrench"></span>已注册工具</div>
+    <div class="metric-value">12</div>
+    <div class="metric-note">HTTP API 7 · 函数 3 · SQL 2</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="check-circle"></span>启用中</div>
+    <div class="metric-value">10</div>
+    <div class="metric-note">2 个已停用</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="activity"></span>7 日执行次数</div>
+    <div class="metric-value">24,860</div>
+    <div class="metric-note"><span class='delta up'>↑ 9.3%</span> 环比上周</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="shield"></span>平均成功率</div>
+    <div class="metric-value">97.6%</div>
+    <div class="metric-note">超时重试 142 次 · 失败 184 次</div>
+  </div>
+</section>
+<div class="tool-layout">
+  <section class="panel">
+    <div class="panel-head"><div><h2 class="panel-title">工具列表</h2><p class="panel-sub">共 12 个工具 · 当前展示 6 个</p></div><span class="pill-note">启用 10 · 停用 2</span></div>
+    <div class="toolbar">
+      <button class="chip on js-tool-filter" type="button" data-filter="all">全部 <span class="n">6</span></button>
+      <button class="chip js-tool-filter" type="button" data-filter="active">启用 <span class="n">5</span></button>
+      <button class="chip js-tool-filter" type="button" data-filter="inactive">已停用 <span class="n">1</span></button>
+      <div class="spacer"></div>
+      <div class="search-field"><span class="ic" data-icon="search"></span><input id="tool-search" type="search" placeholder="搜索工具名或端点…" aria-label="搜索工具"></div>
+    </div>
+    <div class="table-wrap">
+      <table class="tbl" id="tool-table">
+        <thead><tr><th>工具</th><th>类型</th><th>端点 / 函数</th><th>状态</th><th>7 日调用</th><th>平均延迟</th><th class="right">操作</th></tr></thead>
+        <tbody>
+<tr data-status="active">
+  <td><div class="cell-stack"><span class="cell-title">报价计算器</span><span class="cell-desc mono">quote_calculator</span></div></td>
+  <td><span class="type-tag">http_api</span></td>
+  <td><span class="path">POST /v1/quote</span></td>
+  <td><span class="badge b-ok"><span class="dot"></span>启用</span></td><td class="num">4,210</td><td class="num">82 ms</td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-toast="已载入测试控制台：报价计算器（演示）" data-perm="tool:test">测试</button><button class="btn btn-ghost btn-sm" type="button" data-perm="tool:update" data-toast="已停用工具「报价计算器」（演示）" data-warn>停用</button></div></td>
+</tr><tr data-status="active">
+  <td><div class="cell-stack"><span class="cell-title">工单创建</span><span class="cell-desc mono">create_ticket</span></div></td>
+  <td><span class="type-tag">http_api</span></td>
+  <td><span class="path">POST /api/ticket</span></td>
+  <td><span class="badge b-ok"><span class="dot"></span>启用</span></td><td class="num">1,842</td><td class="num">198 ms</td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-toast="已载入测试控制台：工单创建（演示）" data-perm="tool:test">测试</button><button class="btn btn-ghost btn-sm" type="button" data-perm="tool:update" data-toast="已停用工具「工单创建」（演示）" data-warn>停用</button></div></td>
+</tr><tr data-status="active">
+  <td><div class="cell-stack"><span class="cell-title">日历查询</span><span class="cell-desc mono">check_workday</span></div></td>
+  <td><span class="type-tag">function</span></td>
+  <td><span class="path">check_workday(date)</span></td>
+  <td><span class="badge b-ok"><span class="dot"></span>启用</span></td><td class="num">3,204</td><td class="num">12 ms</td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-toast="已载入测试控制台：日历查询（演示）" data-perm="tool:test">测试</button><button class="btn btn-ghost btn-sm" type="button" data-perm="tool:update" data-toast="已停用工具「日历查询」（演示）" data-warn>停用</button></div></td>
+</tr><tr data-status="active">
+  <td><div class="cell-stack"><span class="cell-title">数据库只读查询</span><span class="cell-desc mono">dw_readonly_query</span></div></td>
+  <td><span class="type-tag">sql</span></td>
+  <td><span class="path">SELECT · 只读副本</span></td>
+  <td><span class="badge b-ok"><span class="dot"></span>启用</span></td><td class="num">1,068</td><td class="num">512 ms</td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-toast="已载入测试控制台：数据库只读查询（演示）" data-perm="tool:test">测试</button><button class="btn btn-ghost btn-sm" type="button" data-perm="tool:update" data-toast="已停用工具「数据库只读查询」（演示）" data-warn>停用</button></div></td>
+</tr><tr data-status="inactive">
+  <td><div class="cell-stack"><span class="cell-title">发票验真</span><span class="cell-desc mono">invoice_verify</span></div></td>
+  <td><span class="type-tag">http_api</span></td>
+  <td><span class="path">POST /v1/invoice/verify</span></td>
+  <td><span class="badge b-neutral">已停用</span></td><td class="num">—</td><td class="num">—</td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-perm="tool:update" data-toast="已启用工具「发票验真」（演示）">启用</button></div></td>
+</tr><tr data-status="active">
+  <td><div class="cell-stack"><span class="cell-title">翻译服务</span><span class="cell-desc mono">translate_text</span></div></td>
+  <td><span class="type-tag">http_api</span></td>
+  <td><span class="path">POST /v1/translate</span></td>
+  <td><span class="badge b-ok"><span class="dot"></span>启用</span></td><td class="num">6,820</td><td class="num">240 ms</td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-toast="已载入测试控制台：翻译服务（演示）" data-perm="tool:test">测试</button><button class="btn btn-ghost btn-sm" type="button" data-perm="tool:update" data-toast="已停用工具「翻译服务」（演示）" data-warn>停用</button></div></td>
+</tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="foot-note"><span id="tool-count">显示 6 条 · 共 12 个工具</span><div class="pager"><button type="button" aria-label="上一页" disabled>‹</button><button type="button" class="on" data-toast="分页为静态演示，不切换真实数据">1</button><button type="button" data-toast="分页为静态演示，不切换真实数据">2</button><button type="button" aria-label="下一页" data-toast="分页为静态演示，不切换真实数据">›</button></div></div>
+  </section>
+
+  <aside class="panel" aria-label="工具测试控制台">
+    <div class="tool-console-head"><div><h3>报价计算器</h3><p><span class="endpoint-line"><span class="method">POST</span><span class="path">/v1/quote</span></span><span class="badge b-info">http_api</span></p></div><span class="badge b-ok"><span class="dot"></span>运行正常</span></div>
+    <form id="tool-test-form">
+      <div class="console-section-label"><span class="ic" data-icon="sliders"></span>请求参数</div>
+      <div class="param-grid">
+        <div class="field"><label for="tool-product">product</label><select class="input" id="tool-product"><option>企业版</option><option>专业版</option><option>旗舰版</option></select></div>
+        <div class="field"><label for="tool-term">term</label><select class="input" id="tool-term"><option>年付（85 折）</option><option>月付</option></select></div>
+        <div class="field full"><label for="tool-seats">seats（席位数量）</label><input class="input" id="tool-seats" type="text" value="50" inputmode="numeric"></div>
+      </div>
+      <div class="console-actions"><button class="btn btn-primary btn-sm" id="tool-run-btn" type="submit" data-perm="tool:test"><span class="ic" data-icon="play"></span>执行测试</button><button class="btn btn-sm" type="reset">重置参数</button><span class="pill-note">沙盒环境 · 不计费</span></div>
+    </form>
+    <div class="console-response">
+      <div class="console-section-label"><span class="ic" data-icon="terminal"></span>响应</div>
+      <div class="resp-meta"><span class="badge b-ok">HTTP 200 OK</span><span>82 ms</span><span id="tool-resp-meta">2026-12-18 10:42:08</span></div>
+      <pre class="code-panel compact"><span class="tk-dim">{</span>
+  <span class="tk-key">"unit_price"</span>: <span class="tk-num">1680</span>,
+  <span class="tk-key">"discount"</span>: <span class="tk-num">0.85</span>,
+  <span class="tk-key">"total"</span>: <span class="tk-num" id="resp-total">71400</span>,
+  <span class="tk-key">"currency"</span>: <span class="tk-str">"CNY"</span>,
+  <span class="tk-key">"quote_id"</span>: <span class="tk-str">"Q-20261218-0042"</span>
+<span class="tk-dim">}</span></pre>
+    </div>
+    <div class="subtle-note"><span class="ic" data-icon="info"></span><span>调用测试需要 <code>tool:test</code>，启用/停用归 <code>tool:update</code>。所有工具调用记录 trace_id，可在对话日志中回放。</span></div>
+  </aside>
+</div>
+</main>
+</div>
+</div>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/tools.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 — 辰光Agent平台</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="login-page" data-page="login">
+<main class="login-shell">
+  <section class="login-visual" aria-label="平台介绍">
+    <a class="login-brand brand" href="login.html" aria-label="辰光 Agent 平台">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v3.4M12 17.4v3.4M3.2 12h3.4M17.4 12h3.4M5.8 5.8l2.4 2.4M15.8 15.8l2.4 2.4M18.2 5.8l-2.4 2.4M8.2 15.8l-2.4 2.4"/></svg></span>
+      <span class="brand-copy"><b>辰光 Agent</b><small>企业智能体控制台</small></span>
+    </a>
+
+    <div class="lv-main">
+      <p class="lv-kicker"><i></i>Agent Control Plane · RBAC V2</p>
+      <h1>把每一个 Agent，<br>纳入可控的运营面。</h1>
+      <p class="lv-sub">从模型接入、Prompt 版本到知识检索与权限治理，在一张清晰的控制台上完成智能体的全生命周期管理。</p>
+
+      <div class="topology" aria-hidden="true">
+        <svg class="topo-lines" viewBox="0 0 548 228" preserveAspectRatio="none">
+          <path d="M 140 45 C 182 50, 202 76, 226 98"/>
+          <path d="M 408 45 C 366 50, 346 76, 322 98"/>
+          <path d="M 140 183 C 182 178, 202 152, 226 130"/>
+          <path d="M 408 183 C 366 178, 346 152, 322 130"/>
+        </svg>
+        <div class="topo-hub"><span class="ic" data-icon="bot"></span><b>Agent Core</b><small>orchestrate · guard</small></div>
+        <div class="topo-node node-model"><span class="tn-icon"><span class="ic" data-icon="cpu"></span></span><span><b>模型接入</b><small>DeepSeek-V3 · GLM-4-Plus</small></span></div>
+        <div class="topo-node node-knowledge"><span class="tn-icon"><span class="ic" data-icon="database"></span></span><span><b>知识库 RAG</b><small>1,842 分段 · 46 文档</small></span></div>
+        <div class="topo-node node-prompt"><span class="tn-icon"><span class="ic" data-icon="file-text"></span></span><span><b>Prompt 版本</b><small>v4 已发布 · 3 个变量</small></span></div>
+        <div class="topo-node node-tools"><span class="tn-icon"><span class="ic" data-icon="wrench"></span></span><span><b>工具调用</b><small>12 个工具 · 99.2% 成功</small></span></div>
+      </div>
+    </div>
+
+    <div class="lv-foot">
+      <span><i></i><b>API</b> 运行正常</span>
+      <span><b>9</b> 个业务模块</span>
+      <span><b>73</b> 个受保护端点</span>
+      <span><b>45</b> 项权限种子</span>
+    </div>
+  </section>
+
+  <section class="login-panel" aria-label="登录表单">
+    <div class="login-box">
+      <h2>登录控制台</h2>
+      <p class="login-hint">使用平台账号继续。演示环境已预填 <code>admin / 123456</code>，验证码见右侧色块。</p>
+      <form id="login-form" novalidate>
+        <div class="form-error" id="login-error" role="alert"></div>
+        <div class="login-field">
+          <label for="username">账号</label>
+          <div class="input-wrap"><span class="ic" data-icon="user"></span><input class="input" id="username" name="username" type="text" value="admin" autocomplete="username" placeholder="请输入用户名或邮箱"></div>
+        </div>
+        <div class="login-field">
+          <div class="label-row"><label for="password">密码</label><button class="text-btn" type="button" data-toast="本期不提供自助找回密码，请联系管理员重置（演示）">忘记密码？</button></div>
+          <div class="input-wrap"><span class="ic" data-icon="lock"></span><input class="input has-trailing" id="password" name="password" type="password" value="123456" autocomplete="current-password"><button class="input-trailing" id="toggle-password" type="button" aria-label="显示密码" title="显示密码"><span class="ic" data-icon="eye"></span></button></div>
+        </div>
+        <div class="login-field">
+          <label for="captcha-code">验证码</label>
+          <div class="captcha-row">
+            <div class="input-wrap"><span class="ic" data-icon="shield"></span><input class="input" id="captcha-code" name="captcha_code" type="text" maxlength="4" placeholder="输入右侧 4 位字符" autocomplete="off" autocapitalize="characters"></div>
+            <button class="captcha-tile" id="captcha-tile" type="button" title="点击刷新验证码" aria-label="验证码 A7K9，点击刷新">A7K9</button>
+          </div>
+        </div>
+        <div class="login-row">
+          <label class="check-row"><input type="checkbox" checked> 保持登录状态</label>
+          <span class="login-demo-tag"><i></i>演示环境 · 无需真实鉴权</span>
+        </div>
+        <button class="btn btn-primary btn-lg btn-block login-submit" id="login-submit" type="submit">登录控制台</button>
+      </form>
+      <p class="login-note">登录即表示同意平台安全与数据使用规范。<br>本页面为静态 UI 原型，不连接真实后端。</p>
+    </div>
+  </section>
+</main>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

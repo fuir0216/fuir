@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模型管理 — 辰光Agent平台</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="models">
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="dashboard.html" aria-label="辰光 Agent 平台">
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v3.4M12 17.4v3.4M3.2 12h3.4M17.4 12h3.4M5.8 5.8l2.4 2.4M15.8 15.8l2.4 2.4M18.2 5.8l-2.4 2.4M8.2 15.8l-2.4 2.4"/></svg></span>
+    <span class="brand-copy"><b>辰光 Agent</b><small>企业智能体控制台</small></span>
+  </a>
+  <div class="side-scope"><span class="scope-dot"></span><span>生产环境</span><span class="scope-code">CN-NORTH-01</span></div>
+  <nav class="side-nav" aria-label="主导航">
+    <div class="nav-label">运营</div>
+    <a class="nav-item" href="dashboard.html" data-nav="dashboard"><span class="ic" data-icon="grid"></span><span>工作台</span></a>
+    <a class="nav-item" href="agents.html" data-nav="agents" data-perm="agent:list"><span class="ic" data-icon="bot"></span><span>Agent 管理</span></a>
+    <a class="nav-item active" href="models.html" data-nav="models" data-perm="model:list"><span class="ic" data-icon="cpu"></span><span>模型管理</span></a>
+    <div class="nav-label">知识资产</div>
+    <a class="nav-item" href="prompts.html" data-nav="prompts" data-perm="prompt:list"><span class="ic" data-icon="file-text"></span><span>Prompt 管理</span></a>
+    <a class="nav-item" href="knowledge.html" data-nav="knowledge" data-perm="knowledge:list"><span class="ic" data-icon="database"></span><span>知识库</span></a>
+    <a class="nav-item" href="tools.html" data-nav="tools" data-perm="tool:list"><span class="ic" data-icon="wrench"></span><span>工具管理</span></a>
+    <div class="nav-label">观测</div>
+    <a class="nav-item" href="conversations.html" data-nav="conversations" title="V1 既有展示页：后端模块未立项，原型保留导航入口"><span class="ic" data-icon="message-square"></span><span>对话日志</span><span class="nav-tag">展示</span></a>
+    <a class="nav-item" href="analytics.html" data-nav="analytics" title="V1 既有展示页：后端模块未立项，原型保留导航入口"><span class="ic" data-icon="bar-chart"></span><span>数据统计</span><span class="nav-tag">展示</span></a>
+    <div class="nav-label">系统治理</div>
+    <a class="nav-item" href="system-users.html" data-nav="system-users" data-perm="user:list"><span class="ic" data-icon="users"></span><span>用户管理</span></a>
+    <a class="nav-item" href="system-roles.html" data-nav="system-roles" data-perm="role:list"><span class="ic" data-icon="shield"></span><span>角色管理</span></a>
+    <a class="nav-item" href="system-permissions.html" data-nav="system-permissions" data-perm="permission:list"><span class="ic" data-icon="key"></span><span>权限矩阵</span></a>
+  </nav>
+  <div class="side-status">
+    <div class="ss-line"><i></i><span>平台服务运行正常</span></div>
+    <div class="ss-meta">9 个业务模块 · 45 项权限种子</div>
+    <div class="ss-version"><span>Console v3.0</span><span>RBAC V2</span></div>
+  </div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <nav class="crumbs" aria-label="面包屑"><span>资源</span><span class="crumb-sep">/</span><b aria-current="page">模型管理</b></nav>
+  <div class="topbar-spacer"></div>
+  <button class="cmd-search" type="button" data-toast="全局搜索为演示入口：可按 Agent、知识库或会话检索">
+    <span class="ic" data-icon="search"></span><span>搜索 Agent、知识库或日志</span><kbd>⌘ K</kbd>
+  </button>
+  <label class="role-select"><span>视角</span>
+    <select id="role-select" aria-label="切换演示角色">
+      <option value="admin">admin · 系统管理员</option>
+      <option value="operator">operator · 运营人员</option>
+      <option value="user">user · 普通用户</option>
+    </select>
+  </label>
+  <button class="icon-btn has-dot" type="button" aria-label="通知" title="3 条未读告警" data-toast="3 条未读告警：模型配额、Agent 成功率、知识库索引"><span class="ic" data-icon="bell"></span></button>
+  <div class="topbar-divider"></div>
+  <div class="user-chip"><span class="avatar" id="user-avatar">系</span><span class="user-meta"><b id="user-name">admin</b><small id="user-role">系统管理员 · 演示视角</small></span></div>
+  <a class="icon-btn" href="login.html" title="退出登录" aria-label="退出登录"><span class="ic" data-icon="log-out"></span></a>
+</header>
+<main class="content">
+<div class="page-head">
+  <div><h1>模型管理</h1><p class="desc">接入大语言模型、向量模型与重排模型，统一配置路由策略与连接检测。</p></div>
+  <div class="page-actions"><button class="btn btn-primary" type="button" data-perm="model:create" data-toast="接入模型为演示操作（model:create）"><span class="ic" data-icon="plus"></span>接入模型</button></div>
+</div>
+<section class="metric-row" aria-label="关键指标">
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="cpu"></span>已接入模型</div>
+    <div class="metric-value">8</div>
+    <div class="metric-note">4 个供应商 · 6 个在线可用</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="activity"></span>7 日模型调用</div>
+    <div class="metric-value">127,730</div>
+    <div class="metric-note"><span class='delta up'>↑ 6.8%</span> 环比上周</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="clock"></span>平均首字延迟</div>
+    <div class="metric-value">412<small>ms</small></div>
+    <div class="metric-note">DeepSeek-V3 最低 318 ms</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="layers"></span>向量与重排调用</div>
+    <div class="metric-value">19,700</div>
+    <div class="metric-note">bge-m3 · bge-reranker-v2-m3</div>
+  </div>
+</section>
+<div class="stack" data-tab-group="modelview" data-tab-panel="models">
+  <section class="panel">
+    <div class="panel-head">
+      <div><h2 class="panel-title">模型列表</h2><p class="panel-sub">统一接入与路由配置 · 共 8 个模型</p></div>
+      <div class="tab-seg" role="tablist" aria-label="模型视图">
+        <button class="on" type="button" role="tab" data-tab-group="modelview" data-tab="models">模型列表 <span class="n">8</span></button>
+        <button type="button" role="tab" data-tab-group="modelview" data-tab="providers">供应商 <span class="n">4</span></button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>模型</th><th>供应商</th><th>类型 · 上下文</th><th>价格（百万 tokens）</th><th>7 日调用</th><th>首字延迟</th><th>状态</th><th class="right">操作</th></tr></thead>
+        <tbody>
+<tr>
+  <td><div class="cell-stack"><span class="cell-title">DeepSeek-V3</span><span class="cell-desc mono">deepseek-ai/DeepSeek-V3</span></div></td>
+  <td>深度求索</td>
+  <td><div class="tag-pair"><span class="type-tag">LLM</span><span class="cell-desc">64K</span></div></td>
+  <td class="num">¥2 / ¥8<div class="cell-desc">输入 / 输出</div></td>
+  <td class="num">48,210</td>
+  <td class="num">318 ms</td>
+  <td><span class="badge b-ok"><span class="dot"></span>在线</span></td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-model-test="DeepSeek-V3" data-perm="model:test">测试</button><button class="btn btn-ghost btn-sm" type="button" data-toast="编辑模型 DeepSeek-V3（演示）" data-perm="model:update">配置</button></div></td>
+</tr><tr>
+  <td><div class="cell-stack"><span class="cell-title">DeepSeek-R1</span><span class="cell-desc mono">deepseek-ai/DeepSeek-R1</span></div></td>
+  <td>深度求索</td>
+  <td><div class="tag-pair"><span class="type-tag">推理</span><span class="cell-desc">64K</span></div></td>
+  <td class="num">¥4 / ¥16<div class="cell-desc">输入 / 输出</div></td>
+  <td class="num">12,840</td>
+  <td class="num">1.24 s</td>
+  <td><span class="badge b-ok"><span class="dot"></span>在线</span></td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-model-test="DeepSeek-R1" data-perm="model:test">测试</button><button class="btn btn-ghost btn-sm" type="button" data-toast="编辑模型 DeepSeek-R1（演示）" data-perm="model:update">配置</button></div></td>
+</tr><tr>
+  <td><div class="cell-stack"><span class="cell-title">GLM-4-Plus</span><span class="cell-desc mono">glm-4-plus</span></div></td>
+  <td>智谱AI</td>
+  <td><div class="tag-pair"><span class="type-tag">LLM</span><span class="cell-desc">128K</span></div></td>
+  <td class="num">¥5 / ¥5<div class="cell-desc">输入 / 输出</div></td>
+  <td class="num">21,060</td>
+  <td class="num">412 ms</td>
+  <td><span class="badge b-ok"><span class="dot"></span>在线</span></td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-model-test="GLM-4-Plus" data-perm="model:test">测试</button><button class="btn btn-ghost btn-sm" type="button" data-toast="编辑模型 GLM-4-Plus（演示）" data-perm="model:update">配置</button></div></td>
+</tr><tr>
+  <td><div class="cell-stack"><span class="cell-title">Qwen-Max</span><span class="cell-desc mono">qwen-max</span></div></td>
+  <td>阿里云百炼</td>
+  <td><div class="tag-pair"><span class="type-tag">LLM</span><span class="cell-desc">32K</span></div></td>
+  <td class="num">¥2.4 / ¥9.6<div class="cell-desc">输入 / 输出</div></td>
+  <td class="num">14,320</td>
+  <td class="num">386 ms</td>
+  <td><span class="badge b-ok"><span class="dot"></span>在线</span></td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-model-test="Qwen-Max" data-perm="model:test">测试</button><button class="btn btn-ghost btn-sm" type="button" data-toast="编辑模型 Qwen-Max（演示）" data-perm="model:update">配置</button></div></td>
+</tr><tr>
+  <td><div class="cell-stack"><span class="cell-title">Doubao-pro-32k</span><span class="cell-desc mono">doubao-pro-32k</span></div></td>
+  <td>火山方舟</td>
+  <td><div class="tag-pair"><span class="type-tag">LLM</span><span class="cell-desc">32K</span></div></td>
+  <td class="num">¥0.8 / ¥2<div class="cell-desc">输入 / 输出</div></td>
+  <td class="num">9,640</td>
+  <td class="num">298 ms</td>
+  <td><span class="badge b-info"><span class="dot"></span>灰度</span></td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-model-test="Doubao-pro-32k" data-perm="model:test">测试</button><button class="btn btn-ghost btn-sm" type="button" data-toast="编辑模型 Doubao-pro-32k（演示）" data-perm="model:update">配置</button></div></td>
+</tr><tr>
+  <td><div class="cell-stack"><span class="cell-title">bge-m3</span><span class="cell-desc mono">BAAI/bge-m3</span></div></td>
+  <td>本地部署</td>
+  <td><div class="tag-pair"><span class="type-tag">向量</span><span class="cell-desc">8K</span></div></td>
+  <td class="num">按量 · 内部<div class="cell-desc">输入 / 输出</div></td>
+  <td class="num">11,280</td>
+  <td class="num">46 ms</td>
+  <td><span class="badge b-ok"><span class="dot"></span>在线</span></td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-model-test="bge-m3" data-perm="model:test">测试</button><button class="btn btn-ghost btn-sm" type="button" data-toast="编辑模型 bge-m3（演示）" data-perm="model:update">配置</button></div></td>
+</tr><tr>
+  <td><div class="cell-stack"><span class="cell-title">bge-reranker-v2-m3</span><span class="cell-desc mono">BAAI/bge-reranker-v2-m3</span></div></td>
+  <td>本地部署</td>
+  <td><div class="tag-pair"><span class="type-tag">重排</span><span class="cell-desc">8K</span></div></td>
+  <td class="num">按量 · 内部<div class="cell-desc">输入 / 输出</div></td>
+  <td class="num">8,420</td>
+  <td class="num">62 ms</td>
+  <td><span class="badge b-ok"><span class="dot"></span>在线</span></td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-model-test="bge-reranker-v2-m3" data-perm="model:test">测试</button><button class="btn btn-ghost btn-sm" type="button" data-toast="编辑模型 bge-reranker-v2-m3（演示）" data-perm="model:update">配置</button></div></td>
+</tr><tr>
+  <td><div class="cell-stack"><span class="cell-title">Whisper-Large-v3</span><span class="cell-desc mono">whisper-large-v3</span></div></td>
+  <td>火山方舟</td>
+  <td><div class="tag-pair"><span class="type-tag">语音</span><span class="cell-desc">—</span></div></td>
+  <td class="num">¥0.9 / 分钟<div class="cell-desc">输入 / 输出</div></td>
+  <td class="num">1,960</td>
+  <td class="num">680 ms</td>
+  <td><span class="badge b-warn"><span class="dot"></span>维护</span></td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-model-test="Whisper-Large-v3" data-perm="model:test">测试</button><button class="btn btn-ghost btn-sm" type="button" data-toast="编辑模型 Whisper-Large-v3（演示）" data-perm="model:update">配置</button></div></td>
+</tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="foot-note"><span>共 8 个模型 · 4 个供应商 · 最近同步 10:20</span><span>连接测试归 <code>provider:manage</code>，模型测试保留码 <code>model:test</code></span></div>
+  </section>
+  <div class="grid-12">
+    <section class="panel span-5">
+      <div class="panel-head"><div><h2 class="panel-title">调用分布</h2><p class="panel-sub">按模型家族 · 近 7 天</p></div><span class="pill-note">127,730 次</span></div>
+      <div class="donut-layout">
+        <div class="donut-box"><svg class="chart-svg" viewBox="0 0 146 146" role="img" aria-label="模型调用分布环形图"><circle class="donut-track" cx="73" cy="73" r="54"/>
+<circle class="donut-seg ds-1" cx="73" cy="73" r="54" stroke-dasharray="162.2 177.1" stroke-dashoffset="-0.0"/>
+<circle class="donut-seg ds-2" cx="73" cy="73" r="54" stroke-dasharray="56.0 283.3" stroke-dashoffset="-162.2"/>
+<circle class="donut-seg ds-3" cx="73" cy="73" r="54" stroke-dasharray="38.0 301.3" stroke-dashoffset="-218.2"/>
+<circle class="donut-seg ds-4" cx="73" cy="73" r="54" stroke-dasharray="52.3 287.0" stroke-dashoffset="-256.2"/>
+<circle class="donut-seg ds-5" cx="73" cy="73" r="54" stroke-dasharray="30.9 308.4" stroke-dashoffset="-308.4"/></svg><div class="donut-center"><b>127.7K</b><span>7 日调用</span></div></div>
+        <div class="donut-legend">
+          <div class="dl-row"><i class="lg-dot ds1"></i><span class="nm">DeepSeek 系列</span><span class="pct">47.8%</span></div>
+          <div class="dl-row"><i class="lg-dot ds2"></i><span class="nm">GLM-4-Plus</span><span class="pct">16.5%</span></div>
+          <div class="dl-row"><i class="lg-dot ds3"></i><span class="nm">Qwen-Max</span><span class="pct">11.2%</span></div>
+          <div class="dl-row"><i class="lg-dot ds4"></i><span class="nm">向量与重排</span><span class="pct">15.4%</span></div>
+          <div class="dl-row"><i class="lg-dot ds5"></i><span class="nm">火山方舟</span><span class="pct">9.1%</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="panel span-7">
+      <div class="panel-head"><div><h2 class="panel-title">模型路由策略</h2><p class="panel-sub">按任务类型与成本自动选择模型</p></div><button class="btn btn-ghost btn-sm" type="button" data-toast="路由策略编辑为演示操作" data-perm="model:update"><span class="ic" data-icon="sliders"></span>编辑策略</button></div>
+      <div class="policy-list">
+        <div class="policy-row"><span class="policy-icon"><span class="ic" data-icon="message-square"></span></span><div><b>默认对话与工具调用 → DeepSeek-V3</b><span>成本与延迟均衡，temperature 0.3；失败时按序回退 GLM-4-Plus → Qwen-Max。</span></div></div>
+        <div class="policy-row"><span class="policy-icon"><span class="ic" data-icon="layers"></span></span><div><b>长上下文与复杂推理 → GLM-4-Plus / DeepSeek-R1</b><span>上下文超过 64K 或任务类型为分析归因时，路由至长上下文或推理模型。</span></div></div>
+        <div class="policy-row"><span class="policy-icon"><span class="ic" data-icon="database"></span></span><div><b>检索链路 → bge-m3 + bge-reranker-v2-m3</b><span>召回 Top 4 后由重排模型精排，相似度阈值 0.78，低于阈值不注入上下文。</span></div></div>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="stack" data-tab-group="modelview" data-tab-panel="providers" hidden>
+  <section class="panel">
+    <div class="panel-head">
+      <div><h2 class="panel-title">模型供应商</h2><p class="panel-sub">4 个供应商 · 连接检测与凭证状态</p></div>
+      <div class="tab-seg" role="tablist" aria-label="模型视图">
+        <button type="button" role="tab" data-tab-group="modelview" data-tab="models">模型列表 <span class="n">8</span></button>
+        <button class="on" type="button" role="tab" data-tab-group="modelview" data-tab="providers">供应商 <span class="n">4</span></button>
+      </div>
+    </div>
+    <div class="provider-grid">
+<div class="provider-card">
+  <div class="provider-top"><span class="provider-logo">深</span><div><b>深度求索</b><small>deepseek</small></div><span class="badge b-ok"><span class="dot"></span>正常</span></div>
+  <div class="provider-metrics"><div><span>已接入</span><b>2 个模型</b></div><div><span>连接延迟</span><b>318 ms</b></div><div><span>成功率</span><b>99.2%</b></div><div><span>最近检测</span><b>10:18</b></div></div>
+  <div class="provider-foot"><span class="mono">POST /providers/{id}/test</span><button class="btn btn-ghost btn-sm" type="button" data-model-test="深度求索 API" data-perm="provider:manage">测试连接</button></div>
+</div><div class="provider-card">
+  <div class="provider-top"><span class="provider-logo">智</span><div><b>智谱AI</b><small>zhipu-bigmodel</small></div><span class="badge b-ok"><span class="dot"></span>正常</span></div>
+  <div class="provider-metrics"><div><span>已接入</span><b>1 个模型</b></div><div><span>连接延迟</span><b>412 ms</b></div><div><span>成功率</span><b>98.8%</b></div><div><span>最近检测</span><b>10:16</b></div></div>
+  <div class="provider-foot"><span class="mono">POST /providers/{id}/test</span><button class="btn btn-ghost btn-sm" type="button" data-model-test="智谱AI API" data-perm="provider:manage">测试连接</button></div>
+</div><div class="provider-card">
+  <div class="provider-top"><span class="provider-logo">阿</span><div><b>阿里云百炼</b><small>dashscope</small></div><span class="badge b-ok"><span class="dot"></span>正常</span></div>
+  <div class="provider-metrics"><div><span>已接入</span><b>1 个模型</b></div><div><span>连接延迟</span><b>386 ms</b></div><div><span>成功率</span><b>99.0%</b></div><div><span>最近检测</span><b>10:12</b></div></div>
+  <div class="provider-foot"><span class="mono">POST /providers/{id}/test</span><button class="btn btn-ghost btn-sm" type="button" data-model-test="阿里云百炼 API" data-perm="provider:manage">测试连接</button></div>
+</div><div class="provider-card">
+  <div class="provider-top"><span class="provider-logo">火</span><div><b>火山方舟</b><small>volcengine-ark</small></div><span class="badge b-warn"><span class="dot"></span>灰度</span></div>
+  <div class="provider-metrics"><div><span>已接入</span><b>2 个模型</b></div><div><span>连接延迟</span><b>498 ms</b></div><div><span>成功率</span><b>97.4%</b></div><div><span>最近检测</span><b>10:08</b></div></div>
+  <div class="provider-foot"><span class="mono">POST /providers/{id}/test</span><button class="btn btn-ghost btn-sm" type="button" data-model-test="火山方舟 API" data-perm="provider:manage">测试连接</button></div>
+</div>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="subtle-note"><span class="ic" data-icon="info"></span><span>供应商连接测试对应 <code>POST /providers/{id}/test</code>，需要 <code>provider:manage</code>（operator 不持有）；未登录（401）跳转登录页 <code>/login</code>，无权限（403）跳转 <code>/403?perm=&lt;code&gt;</code>，不白屏。</span></div>
+  </section>
+</div>
+</main>
+</div>
+</div>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/models.js"></script>
+</body>
+</html>

@@ -1,3 +1,5 @@
+> **已废弃（2026-12-18）**：本文件描述的是早期暖金 / 余烬红配色（#EFA47F / #D7393B）与衬线标题方案，已不再作为实现与评审依据，仅保留作历史记录。现行 UI 以 `docs/design/ui/` 下 13 页淡蓝商用科技原型（Daylight Control Room，`css/main.css` 令牌：canvas `#f1f6fc` / navy `#07192e` / brand `#1d6fe8` / cyan `#0d9eb9`，禁用红/粉）为准。
+
 # 辰光 Agent 设计原型与文档
 
 > 本设计针对 **辰光 Agent**——企业级智能 Agent 管理平台。核心目标是

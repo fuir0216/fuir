@@ -245,8 +245,8 @@
 
 | 原型 | 位置 | 设计输入 |
 |------|------|----------|
-| 403 无权限页 | `docs/ui/v10_forbidden.html`（新增） | 与 v1 体系一致（侧边栏/字体/间距/CSS 变量），中央占位：盾牌图标 + "无权限访问" + 所需权限码说明（mock `agent:delete`）+ "返回工作台"按钮；纯静态 mock |
-| 权限管理页增强 | `docs/ui/v9_system.html`（扩展） | 在现有系统管理总览页新增"权限管理"区块：按模块分组的权限列表 + 角色×权限勾选矩阵；无权限操作按钮置灰 |
+| 403 无权限页 | `docs/design/ui/forbidden.html`（新增） | 与全站淡蓝设计体系一致（侧边栏/字体/间距/CSS 变量），中央占位：盾牌图标 + "无权限访问" + 所需权限码说明（mock `agent:delete`）+ "返回工作台"按钮；纯静态 mock |
+| 权限管理页增强 | `docs/design/ui/system-permissions.html`（新增） | 权限管理区块：按模块分组的权限列表（45 行）+ 角色×权限勾选矩阵（40 行）；无权限操作按钮置灰 |
 
 风格约束：沿用 v1 CSS 变量/字号/间距，纯静态内嵌 mock，不引入框架；细节规格以 `ui-prototype-plan.md` 为准。
 
@@ -338,7 +338,7 @@ erDiagram
 | `app/src/layouts/DashboardLayout.tsx` | 修改 | 侧边栏菜单/分组按「菜单→权限码映射表」过滤（无码菜单项一律不渲染）；退出登录改为 async 处理：`await authService.logout()` **完成后再** `navigate('/login')`（现码为 `.then(logout())` 不等待即跳转，登录页挂载时 token 仍在会被 AuthGuard 送回 `/`） |
 | `app/src/services/api/auth.ts` | 修改 | 改用 `tokenStorage.ts`；`logout()` 改为 async：先尽力 `POST /auth/logout`（`try/catch` 忽略异常），无论成败随后清 token、清 `localStorage` 的 user 并 `permissionStore.clear()`（调用方须 `await` 后再跳登录页；服务端登出失败不影响本地登出） |
 | `app/src/services/api/client.ts` | 修改 | 改用并 re-export `tokenStorage.ts`（兼容既有 import）；401：清 token + `permissionStore.clear()` + 跳 `/login`；403：解析 message（`无 {code} 权限` → 提取 `code`）→ 调全局 `forbiddenHandler(perm)` 跳 `/403?perm={code}`，并抛 `ForbiddenError`（不跳登录、不清 token、不白屏） |
-| `app/src/pages/Forbidden.tsx` | 新增 | 403 页（视觉对齐 `v10_forbidden.html`）：读 `?perm=` 展示所需权限码 + "返回工作台" |
+| `app/src/pages/Forbidden.tsx` | 新增 | 403 页（视觉对齐 `docs/design/ui/forbidden.html`）：读 `?perm=` 展示所需权限码 + "返回工作台" |
 | `app/src/App.tsx` | 修改 | 注册 `/403` 路由（`Forbidden.tsx`）；在 Router 内注册 `setForbiddenHandler((perm) => navigate('/403?perm=' + encodeURIComponent(perm)))` |
 | `app/src/components/AuthGuard.tsx` | 修改 | 挂载时若存在 token 且 `!permissionStore.loaded` → `await permissionStore.load()`（F5 刷新后菜单不丢）；加载完成前不渲染受控内容（骨架/加载态）；`load()` 失败且非 401（网络/服务异常，`lastError` 有值）→ 展示错误态 + "重试"按钮（再次调 `load()`），**不得以空权限集渲染**也不得永久停在加载态 |
 | `app/src/pages/system/Permissions.tsx` | 修改 | `MODULE_COLORS` / `getModuleTag` 补齐 `user` `role` `permission` `provider` 4 个模块（色值与 `ui-prototype-plan.md` 色表一致） |
@@ -381,7 +381,7 @@ erDiagram
     - 另有 `clear()`（清 `codes`、`loaded=false`、`lastError` 并通知）与 `can(code)`（按 `"*"` / 全等 / `模块:*` 匹配）；不落 localStorage（避免陈旧权限）。
   - 登录与刷新：`Login.tsx` 登录成功后 `await permissionStore.load()` 再跳转（`load()` 的 401 分支在登录后几乎不会命中，若命中按上表处理）；`app/src/components/AuthGuard.tsx` 挂载时若存在 token 且 `!permissionStore.loaded` → `await load()`（**F5 刷新后菜单不丢**，加载完成前不渲染受控内容；`lastError` 非空时显示错误提示 + "重试"按钮调用 `load()`，不得以空权限渲染或永久卡在加载态）。退出（`DashboardLayout.tsx` 退出回调改为 async）：**必须先 `await authService.logout()` 完成，再 `navigate('/login')`**（现码 `import(...).then(({authService}) => authService.logout()); navigate('/login')` 不等待登出完成，Login 挂载时本地 token 尚在，会被 AuthGuard 立刻送回 `/`，表现为"点了退出又被弹回"）；`apiAuthService.logout()` 先尽力调用服务端 `POST /auth/logout`（`try/catch` 捕获异常并忽略，不阻断退出），无论成败随后清 token、清 `localStorage` 的 user、`permissionStore.clear()`（mock 版仅清本地）。
   - `DashboardLayout.tsx` 按「菜单→权限码映射表」过滤：无码菜单项（对话日志、数据统计、API密钥/审计/告警/系统配置）**一律不渲染**（PRD F-C2 默认策略）；系统管理分组 `user:list` 门控；工作台始终可见。
-  - 403 统一处理（不白屏、不误跳登录）：`client.ts` 收到 403 → 解析 `message` 提取所需权限码（`无 {code} 权限`）→ 调 `forbiddenHandler(perm)`（`App.tsx` 的 Router 内注册：`navigate('/403?perm=' + perm)`）→ 抛 `ForbiddenError` 供调用方 catch 忽略；`app/src/pages/Forbidden.tsx` 为新 403 页（读 `?perm=` 展示所需码 + "返回工作台"，视觉对齐 `v10_forbidden.html`）。不使用 ErrorBoundary 方案（它只捕获渲染期异常，捕获不到异步请求抛出的错误）。
+  - 403 统一处理（不白屏、不误跳登录）：`client.ts` 收到 403 → 解析 `message` 提取所需权限码（`无 {code} 权限`）→ 调 `forbiddenHandler(perm)`（`App.tsx` 的 Router 内注册：`navigate('/403?perm=' + perm)`）→ 抛 `ForbiddenError` 供调用方 catch 忽略；`app/src/pages/Forbidden.tsx` 为新 403 页（读 `?perm=` 展示所需码 + "返回工作台"，视觉对齐 `docs/design/ui/forbidden.html`）。不使用 ErrorBoundary 方案（它只捕获渲染期异常，捕获不到异步请求抛出的错误）。
   - `Permissions.tsx`：`MODULE_COLORS` / `getModuleTag` 补齐 `user` `role` `permission` `provider`；表单占位示例 `agent:read` 改为 `agent:create`；`*` 行（`split(':')[0]` 得 `*`）单独显示"全局"徽标而非裸 `*`。
   - 验收步骤（默认种子里三角色都持全部 9 个 `:list`，需先造差异）：由 admin 创建 operator / user 账号并分配角色；验证 operator、user 菜单与按钮收敛；再在角色管理页临时取消 operator 的 `model:list` → operator 重新登录 → "模型管理"菜单不再渲染（测完恢复；**测试期间不要依赖重启 `bootstrap_db.py` 回灌种子**——升级路径只在 alembic 版本实际变化时补跑一次种子，已是最新则跳过，不会复活被取消的绑定）；构造无权限接口调用 → 页面跳 `/403` 并显示所需权限码；`npm run lint` 无新增告警。
 - [ ] **T6 端到端测试规格**

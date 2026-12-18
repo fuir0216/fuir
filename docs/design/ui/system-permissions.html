@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>权限矩阵 — 辰光Agent平台</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="system-permissions">
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="dashboard.html" aria-label="辰光 Agent 平台">
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v3.4M12 17.4v3.4M3.2 12h3.4M17.4 12h3.4M5.8 5.8l2.4 2.4M15.8 15.8l2.4 2.4M18.2 5.8l-2.4 2.4M8.2 15.8l-2.4 2.4"/></svg></span>
+    <span class="brand-copy"><b>辰光 Agent</b><small>企业智能体控制台</small></span>
+  </a>
+  <div class="side-scope"><span class="scope-dot"></span><span>生产环境</span><span class="scope-code">CN-NORTH-01</span></div>
+  <nav class="side-nav" aria-label="主导航">
+    <div class="nav-label">运营</div>
+    <a class="nav-item" href="dashboard.html" data-nav="dashboard"><span class="ic" data-icon="grid"></span><span>工作台</span></a>
+    <a class="nav-item" href="agents.html" data-nav="agents" data-perm="agent:list"><span class="ic" data-icon="bot"></span><span>Agent 管理</span></a>
+    <a class="nav-item" href="models.html" data-nav="models" data-perm="model:list"><span class="ic" data-icon="cpu"></span><span>模型管理</span></a>
+    <div class="nav-label">知识资产</div>
+    <a class="nav-item" href="prompts.html" data-nav="prompts" data-perm="prompt:list"><span class="ic" data-icon="file-text"></span><span>Prompt 管理</span></a>
+    <a class="nav-item" href="knowledge.html" data-nav="knowledge" data-perm="knowledge:list"><span class="ic" data-icon="database"></span><span>知识库</span></a>
+    <a class="nav-item" href="tools.html" data-nav="tools" data-perm="tool:list"><span class="ic" data-icon="wrench"></span><span>工具管理</span></a>
+    <div class="nav-label">观测</div>
+    <a class="nav-item" href="conversations.html" data-nav="conversations" title="V1 既有展示页：后端模块未立项，原型保留导航入口"><span class="ic" data-icon="message-square"></span><span>对话日志</span><span class="nav-tag">展示</span></a>
+    <a class="nav-item" href="analytics.html" data-nav="analytics" title="V1 既有展示页：后端模块未立项，原型保留导航入口"><span class="ic" data-icon="bar-chart"></span><span>数据统计</span><span class="nav-tag">展示</span></a>
+    <div class="nav-label">系统治理</div>
+    <a class="nav-item" href="system-users.html" data-nav="system-users" data-perm="user:list"><span class="ic" data-icon="users"></span><span>用户管理</span></a>
+    <a class="nav-item" href="system-roles.html" data-nav="system-roles" data-perm="role:list"><span class="ic" data-icon="shield"></span><span>角色管理</span></a>
+    <a class="nav-item active" href="system-permissions.html" data-nav="system-permissions" data-perm="permission:list"><span class="ic" data-icon="key"></span><span>权限矩阵</span></a>
+  </nav>
+  <div class="side-status">
+    <div class="ss-line"><i></i><span>平台服务运行正常</span></div>
+    <div class="ss-meta">9 个业务模块 · 45 项权限种子</div>
+    <div class="ss-version"><span>Console v3.0</span><span>RBAC V2</span></div>
+  </div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <nav class="crumbs" aria-label="面包屑"><span>系统管理</span><span class="crumb-sep">/</span><b aria-current="page">权限矩阵</b></nav>
+  <div class="topbar-spacer"></div>
+  <button class="cmd-search" type="button" data-toast="全局搜索为演示入口：可按 Agent、知识库或会话检索">
+    <span class="ic" data-icon="search"></span><span>搜索 Agent、知识库或日志</span><kbd>⌘ K</kbd>
+  </button>
+  <label class="role-select"><span>视角</span>
+    <select id="role-select" aria-label="切换演示角色">
+      <option value="admin">admin · 系统管理员</option>
+      <option value="operator">operator · 运营人员</option>
+      <option value="user">user · 普通用户</option>
+    </select>
+  </label>
+  <button class="icon-btn has-dot" type="button" aria-label="通知" title="3 条未读告警" data-toast="3 条未读告警：模型配额、Agent 成功率、知识库索引"><span class="ic" data-icon="bell"></span></button>
+  <div class="topbar-divider"></div>
+  <div class="user-chip"><span class="avatar" id="user-avatar">系</span><span class="user-meta"><b id="user-name">admin</b><small id="user-role">系统管理员 · 演示视角</small></span></div>
+  <a class="icon-btn" href="login.html" title="退出登录" aria-label="退出登录"><span class="ic" data-icon="log-out"></span></a>
+</header>
+<main class="content">
+<div class="page-head">
+  <div><h1>权限矩阵</h1><p class="desc">按模块分组的 39 个操作级权限码与角色授权矩阵；勾选为原型演示，不写入后端。</p></div>
+  <div class="page-actions"><div class="switch-label"><button class="switch" id="preview-toggle" type="button" role="switch" aria-checked="false" aria-label="以 operator 身份预览"></button><span>以 operator 身份预览</span></div>
+<button class="btn btn-primary" id="btn-new-perm" type="button" data-perm="permission:manage" data-toast="新建权限码为演示操作（permission:manage）"><span class="ic" data-icon="plus"></span>新建权限</button></div>
+</div>
+<nav class="module-tabs" aria-label="系统管理模块">
+  <a class="" href="system-users.html"><span class="ic" data-icon="users"></span><span>用户管理</span></a><a class="" href="system-roles.html"><span class="ic" data-icon="shield"></span><span>角色管理</span></a><a class="on" href="system-permissions.html" aria-current="page"><span class="ic" data-icon="key"></span><span>权限矩阵</span></a>
+  <span class="tabs-note">RBAC V2 <code>45</code> 项权限种子</span>
+</nav>
+<section class="metric-row" aria-label="关键指标">
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="key"></span>权限码总数</div>
+    <div class="metric-value">45</div>
+    <div class="metric-note">39 操作级 + 5 存量通配 + 1 全局 *</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="shield"></span>角色</div>
+    <div class="metric-value">3</div>
+    <div class="metric-note">admin / operator / user</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="users"></span>权限绑定</div>
+    <div class="metric-value">82</div>
+    <div class="metric-note">admin 45 + operator 26 + user 11</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="layers"></span>矩阵行</div>
+    <div class="metric-value">40</div>
+    <div class="metric-note">全局 * 行 + 39 个操作码</div>
+  </div>
+</section>
+<section class="panel permissions-panel" aria-label="权限管理">
+  <div class="permissions-toolbar">
+    <div class="tab-seg" role="tablist" aria-label="权限视图">
+      <button class="on" type="button" role="tab" data-tab-group="permview" data-tab="matrix">角色 × 权限矩阵 <span class="n">40</span></button>
+      <button type="button" role="tab" data-tab-group="permview" data-tab="list">权限列表 <span class="n">45</span></button>
+    </div>
+    <div class="matrix-legend">
+      <span><span class="legend-box"></span>已勾选</span>
+      <span><span class="legend-box readonly"></span>内置只读</span>
+      <span>矩阵已勾：admin <b id="sum-admin">40</b> · operator <b id="sum-operator">26</b> · user <b id="sum-user">11</b></span>
+    </div>
+  </div>
+
+  <div id="matrix" data-tab-group="permview" data-tab-panel="matrix">
+    <div class="preview-note" id="preview-note"><span class="ic" data-icon="lock"></span><span>operator 视角：缺少 <code>role:manage</code> 与 <code>permission:manage</code>，矩阵与权限列表为只读；operator 在其他模块的写权限不受影响。</span></div>
+    <div class="matrix-legend">
+      <span>点击分组标题可折叠 / 展开</span>
+      <span>admin 为内置角色：全部 40 行勾选并只读</span>
+      <span>种子绑定 45 行含 5 个存量通配码</span>
+    </div>
+    <div class="matrix-wrap" id="matrix-wrap" aria-label="角色与权限矩阵"></div>
+    <div class="matrix-foot">
+      <span class="left"><span class="ic" data-icon="info"></span><span>矩阵仅含 <code>*</code> 行 + 39 个操作级码（共 40 行）；5 个存量通配码不在矩阵展示，仅在权限列表与 admin 的 45 行种子绑定中。</span></span>
+      <span>勾选变化仅用于原型演示，不持久化</span>
+    </div>
+  </div>
+
+  <div data-tab-group="permview" data-tab-panel="list" hidden>
+    <div class="perm-list-toolbar">
+      <button class="chip on js-perm-type" type="button" data-type="all">全部 <span class="n">45</span></button>
+      <button class="chip js-perm-type" type="button" data-type="operation">操作级 <span class="n">39</span></button>
+      <button class="chip js-perm-type" type="button" data-type="legacy">存量通配 <span class="n">5</span></button>
+      <button class="chip js-perm-type" type="button" data-type="global">全局通配 <span class="n">1</span></button>
+      <div class="search-field"><span class="ic" data-icon="search"></span><input id="perm-list-search" type="search" placeholder="搜索权限码、名称或说明…" aria-label="搜索权限码"></div>
+    </div>
+    <div class="table-wrap">
+      <table class="tbl perm-list-table">
+        <thead><tr><th>权限码</th><th>权限名称</th><th>所属模块</th><th>说明</th><th>类型</th><th class="right">操作</th></tr></thead>
+        <tbody id="perm-list-body"></tbody>
+        <tbody id="perm-list-empty" hidden><tr><td colspan="6"><div class="empty-state">没有匹配的权限码，请调整筛选或搜索关键词。</div></td></tr></tbody>
+      </table>
+    </div>
+    <div class="foot-note"><span id="perm-list-count">显示 45 / 45 条</span><span>权限种子由 <code>init_data.py</code> 幂等承载，不写入迁移 · <a class="link" href="forbidden.html">查看 403 原型</a></span></div>
+  </div>
+</section>
+</main>
+</div>
+</div>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/system-permissions.js"></script>
+</body>
+</html>

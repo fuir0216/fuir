@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt 管理 — 辰光Agent平台</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="prompts">
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="dashboard.html" aria-label="辰光 Agent 平台">
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v3.4M12 17.4v3.4M3.2 12h3.4M17.4 12h3.4M5.8 5.8l2.4 2.4M15.8 15.8l2.4 2.4M18.2 5.8l-2.4 2.4M8.2 15.8l-2.4 2.4"/></svg></span>
+    <span class="brand-copy"><b>辰光 Agent</b><small>企业智能体控制台</small></span>
+  </a>
+  <div class="side-scope"><span class="scope-dot"></span><span>生产环境</span><span class="scope-code">CN-NORTH-01</span></div>
+  <nav class="side-nav" aria-label="主导航">
+    <div class="nav-label">运营</div>
+    <a class="nav-item" href="dashboard.html" data-nav="dashboard"><span class="ic" data-icon="grid"></span><span>工作台</span></a>
+    <a class="nav-item" href="agents.html" data-nav="agents" data-perm="agent:list"><span class="ic" data-icon="bot"></span><span>Agent 管理</span></a>
+    <a class="nav-item" href="models.html" data-nav="models" data-perm="model:list"><span class="ic" data-icon="cpu"></span><span>模型管理</span></a>
+    <div class="nav-label">知识资产</div>
+    <a class="nav-item active" href="prompts.html" data-nav="prompts" data-perm="prompt:list"><span class="ic" data-icon="file-text"></span><span>Prompt 管理</span></a>
+    <a class="nav-item" href="knowledge.html" data-nav="knowledge" data-perm="knowledge:list"><span class="ic" data-icon="database"></span><span>知识库</span></a>
+    <a class="nav-item" href="tools.html" data-nav="tools" data-perm="tool:list"><span class="ic" data-icon="wrench"></span><span>工具管理</span></a>
+    <div class="nav-label">观测</div>
+    <a class="nav-item" href="conversations.html" data-nav="conversations" title="V1 既有展示页：后端模块未立项，原型保留导航入口"><span class="ic" data-icon="message-square"></span><span>对话日志</span><span class="nav-tag">展示</span></a>
+    <a class="nav-item" href="analytics.html" data-nav="analytics" title="V1 既有展示页：后端模块未立项，原型保留导航入口"><span class="ic" data-icon="bar-chart"></span><span>数据统计</span><span class="nav-tag">展示</span></a>
+    <div class="nav-label">系统治理</div>
+    <a class="nav-item" href="system-users.html" data-nav="system-users" data-perm="user:list"><span class="ic" data-icon="users"></span><span>用户管理</span></a>
+    <a class="nav-item" href="system-roles.html" data-nav="system-roles" data-perm="role:list"><span class="ic" data-icon="shield"></span><span>角色管理</span></a>
+    <a class="nav-item" href="system-permissions.html" data-nav="system-permissions" data-perm="permission:list"><span class="ic" data-icon="key"></span><span>权限矩阵</span></a>
+  </nav>
+  <div class="side-status">
+    <div class="ss-line"><i></i><span>平台服务运行正常</span></div>
+    <div class="ss-meta">9 个业务模块 · 45 项权限种子</div>
+    <div class="ss-version"><span>Console v3.0</span><span>RBAC V2</span></div>
+  </div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <nav class="crumbs" aria-label="面包屑"><span>资源</span><span class="crumb-sep">/</span><b aria-current="page">Prompt 管理</b></nav>
+  <div class="topbar-spacer"></div>
+  <button class="cmd-search" type="button" data-toast="全局搜索为演示入口：可按 Agent、知识库或会话检索">
+    <span class="ic" data-icon="search"></span><span>搜索 Agent、知识库或日志</span><kbd>⌘ K</kbd>
+  </button>
+  <label class="role-select"><span>视角</span>
+    <select id="role-select" aria-label="切换演示角色">
+      <option value="admin">admin · 系统管理员</option>
+      <option value="operator">operator · 运营人员</option>
+      <option value="user">user · 普通用户</option>
+    </select>
+  </label>
+  <button class="icon-btn has-dot" type="button" aria-label="通知" title="3 条未读告警" data-toast="3 条未读告警：模型配额、Agent 成功率、知识库索引"><span class="ic" data-icon="bell"></span></button>
+  <div class="topbar-divider"></div>
+  <div class="user-chip"><span class="avatar" id="user-avatar">系</span><span class="user-meta"><b id="user-name">admin</b><small id="user-role">系统管理员 · 演示视角</small></span></div>
+  <a class="icon-btn" href="login.html" title="退出登录" aria-label="退出登录"><span class="ic" data-icon="log-out"></span></a>
+</header>
+<main class="content">
+<div class="page-head">
+  <div><h1>Prompt 管理</h1><p class="desc">版本化维护提示词模板，支持变量定义、灰度发布与版本回滚。</p></div>
+  <div class="page-actions"><button class="btn btn-primary" type="button" data-perm="prompt:create" data-toast="新建 Prompt 为演示操作（prompt:create）"><span class="ic" data-icon="plus"></span>新建 Prompt</button></div>
+</div>
+<section class="metric-row" aria-label="关键指标">
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="file-text"></span>Prompt 模板</div>
+    <div class="metric-value">9</div>
+    <div class="metric-note">覆盖 6 类业务场景</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="check-circle"></span>已发布</div>
+    <div class="metric-value">7</div>
+    <div class="metric-note">线上生效版本</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="edit"></span>草稿</div>
+    <div class="metric-value">2</div>
+    <div class="metric-note">待评审与发布</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="bot"></span>被 Agent 引用</div>
+    <div class="metric-value">8</div>
+    <div class="metric-note">3 个 Agent 引用「知识库问答 RAG」</div>
+  </div>
+</section>
+<div class="prompt-layout">
+  <section class="panel">
+    <div class="panel-head"><div><h2 class="panel-title">Prompt 模板</h2><p class="panel-sub">共 9 个模板 · 当前展示 6 个</p></div><span class="pill-note">点击行切换右侧预览</span></div>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>Prompt</th><th>场景</th><th>版本</th><th>变量</th><th>引用</th><th>状态</th></tr></thead>
+        <tbody>
+<tr data-prompt-row="refund" class="is-selected">
+  <td><div class="prompt-item-title"><span class="prompt-dot"></span><div class="cell-stack"><span class="cell-title">客服话术-退款场景</span><span class="cell-desc">按场景版本化管理</span></div></div></td>
+  <td>售后服务</td><td class="num">v4</td><td class="num">3</td><td class="num">2</td>
+  <td><span class="badge b-ok"><span class="dot"></span>已发布</span></td>
+</tr><tr data-prompt-row="contract">
+  <td><div class="prompt-item-title"><span class="prompt-dot"></span><div class="cell-stack"><span class="cell-title">合同条款抽取</span><span class="cell-desc">按场景版本化管理</span></div></div></td>
+  <td>法务审查</td><td class="num">v2</td><td class="num">4</td><td class="num">1</td>
+  <td><span class="badge b-ok"><span class="dot"></span>已发布</span></td>
+</tr><tr data-prompt-row="sql">
+  <td><div class="prompt-item-title"><span class="prompt-dot"></span><div class="cell-stack"><span class="cell-title">数据分析 SQL 生成</span><span class="cell-desc">按场景版本化管理</span></div></div></td>
+  <td>数据洞察</td><td class="num">v6</td><td class="num">2</td><td class="num">1</td>
+  <td><span class="badge b-ok"><span class="dot"></span>已发布</span></td>
+</tr><tr data-prompt-row="xhs">
+  <td><div class="prompt-item-title"><span class="prompt-dot"></span><div class="cell-stack"><span class="cell-title">营销文案-小红书</span><span class="cell-desc">按场景版本化管理</span></div></div></td>
+  <td>内容创作</td><td class="num">v3</td><td class="num">4</td><td class="num">1</td>
+  <td><span class="badge b-ok"><span class="dot"></span>已发布</span></td>
+</tr><tr data-prompt-row="ticket">
+  <td><div class="prompt-item-title"><span class="prompt-dot"></span><div class="cell-stack"><span class="cell-title">工单分类路由</span><span class="cell-desc">按场景版本化管理</span></div></div></td>
+  <td>客服调度</td><td class="num">v1</td><td class="num">1</td><td class="num">0</td>
+  <td><span class="badge b-neutral">草稿</span></td>
+</tr><tr data-prompt-row="rag">
+  <td><div class="prompt-item-title"><span class="prompt-dot"></span><div class="cell-stack"><span class="cell-title">知识库问答 RAG</span><span class="cell-desc">按场景版本化管理</span></div></div></td>
+  <td>通用问答</td><td class="num">v5</td><td class="num">2</td><td class="num">3</td>
+  <td><span class="badge b-ok"><span class="dot"></span>已发布</span></td>
+</tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="foot-note"><span>共 9 个 Prompt · 第 1 / 2 页</span><div class="pager"><button type="button" aria-label="上一页" disabled>‹</button><button type="button" class="on" data-toast="分页为静态演示，不切换真实数据">1</button><button type="button" class="" data-toast="分页为静态演示，不切换真实数据">2</button><button type="button" aria-label="下一页" data-toast="分页为静态演示，不切换真实数据">›</button></div></div>
+    <div class="subtle-note"><span class="ic" data-icon="info"></span><span>发布与版本回滚需要 <code>prompt:publish</code>；模板编辑需要 <code>prompt:update</code>。所有变更按版本留痕，不覆盖线上版本。</span></div>
+  </section>
+
+  <section class="panel" aria-label="Prompt 预览">
+    <div class="prompt-preview-head"><div><h3 id="pv-title">客服话术-退款场景</h3><p id="pv-sub">售后服务 · 更新于 12-18 09:12 · 被 2 个 Agent 引用</p></div><span class="badge b-ok" id="pv-badge">v4 · 已发布</span></div>
+    <div class="tabs" data-tab-group="promptview" role="tablist" aria-label="Prompt 预览视图">
+      <button class="tab on" type="button" role="tab" data-tab-group="promptview" data-tab="content">模板内容</button>
+      <button class="tab" type="button" role="tab" data-tab-group="promptview" data-tab="vars">变量 <span class="count" id="pv-var-count">3</span></button>
+      <button class="tab" type="button" role="tab" data-tab-group="promptview" data-tab="versions">版本记录</button>
+    </div>
+    <div data-tab-group="promptview" data-tab-panel="content">
+      <pre class="prompt-editor" id="pv-editor" aria-label="Prompt 模板内容"></pre>
+    </div>
+    <div data-tab-group="promptview" data-tab-panel="vars" hidden>
+      <div id="pv-vars"></div>
+    </div>
+    <div data-tab-group="promptview" data-tab-panel="versions" hidden>
+      <div id="pv-versions"></div>
+    </div>
+    <div class="prompt-actions">
+      <span class="pill-note">当前版本 <code id="pv-version-tag">v4</code> · 支持变量替换与版本回滚</span>
+      <div class="row-actions"><button class="btn btn-sm" type="button" data-toast="已保存为草稿（演示）" data-perm="prompt:update">保存草稿</button><button class="btn btn-primary btn-sm" type="button" data-toast="已发布为 v5（演示）" data-perm="prompt:publish">发布新版本</button></div>
+    </div>
+  </section>
+</div>
+</main>
+</div>
+</div>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/prompts.js"></script>
+</body>
+</html>

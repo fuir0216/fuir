@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>对话日志 — 辰光Agent平台</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="conversations">
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="dashboard.html" aria-label="辰光 Agent 平台">
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v3.4M12 17.4v3.4M3.2 12h3.4M17.4 12h3.4M5.8 5.8l2.4 2.4M15.8 15.8l2.4 2.4M18.2 5.8l-2.4 2.4M8.2 15.8l-2.4 2.4"/></svg></span>
+    <span class="brand-copy"><b>辰光 Agent</b><small>企业智能体控制台</small></span>
+  </a>
+  <div class="side-scope"><span class="scope-dot"></span><span>生产环境</span><span class="scope-code">CN-NORTH-01</span></div>
+  <nav class="side-nav" aria-label="主导航">
+    <div class="nav-label">运营</div>
+    <a class="nav-item" href="dashboard.html" data-nav="dashboard"><span class="ic" data-icon="grid"></span><span>工作台</span></a>
+    <a class="nav-item" href="agents.html" data-nav="agents" data-perm="agent:list"><span class="ic" data-icon="bot"></span><span>Agent 管理</span></a>
+    <a class="nav-item" href="models.html" data-nav="models" data-perm="model:list"><span class="ic" data-icon="cpu"></span><span>模型管理</span></a>
+    <div class="nav-label">知识资产</div>
+    <a class="nav-item" href="prompts.html" data-nav="prompts" data-perm="prompt:list"><span class="ic" data-icon="file-text"></span><span>Prompt 管理</span></a>
+    <a class="nav-item" href="knowledge.html" data-nav="knowledge" data-perm="knowledge:list"><span class="ic" data-icon="database"></span><span>知识库</span></a>
+    <a class="nav-item" href="tools.html" data-nav="tools" data-perm="tool:list"><span class="ic" data-icon="wrench"></span><span>工具管理</span></a>
+    <div class="nav-label">观测</div>
+    <a class="nav-item active" href="conversations.html" data-nav="conversations" title="V1 既有展示页：后端模块未立项，原型保留导航入口"><span class="ic" data-icon="message-square"></span><span>对话日志</span><span class="nav-tag">展示</span></a>
+    <a class="nav-item" href="analytics.html" data-nav="analytics" title="V1 既有展示页：后端模块未立项，原型保留导航入口"><span class="ic" data-icon="bar-chart"></span><span>数据统计</span><span class="nav-tag">展示</span></a>
+    <div class="nav-label">系统治理</div>
+    <a class="nav-item" href="system-users.html" data-nav="system-users" data-perm="user:list"><span class="ic" data-icon="users"></span><span>用户管理</span></a>
+    <a class="nav-item" href="system-roles.html" data-nav="system-roles" data-perm="role:list"><span class="ic" data-icon="shield"></span><span>角色管理</span></a>
+    <a class="nav-item" href="system-permissions.html" data-nav="system-permissions" data-perm="permission:list"><span class="ic" data-icon="key"></span><span>权限矩阵</span></a>
+  </nav>
+  <div class="side-status">
+    <div class="ss-line"><i></i><span>平台服务运行正常</span></div>
+    <div class="ss-meta">9 个业务模块 · 45 项权限种子</div>
+    <div class="ss-version"><span>Console v3.0</span><span>RBAC V2</span></div>
+  </div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <nav class="crumbs" aria-label="面包屑"><span>观测</span><span class="crumb-sep">/</span><b aria-current="page">对话日志</b></nav>
+  <div class="topbar-spacer"></div>
+  <button class="cmd-search" type="button" data-toast="全局搜索为演示入口：可按 Agent、知识库或会话检索">
+    <span class="ic" data-icon="search"></span><span>搜索 Agent、知识库或日志</span><kbd>⌘ K</kbd>
+  </button>
+  <label class="role-select"><span>视角</span>
+    <select id="role-select" aria-label="切换演示角色">
+      <option value="admin">admin · 系统管理员</option>
+      <option value="operator">operator · 运营人员</option>
+      <option value="user">user · 普通用户</option>
+    </select>
+  </label>
+  <button class="icon-btn has-dot" type="button" aria-label="通知" title="3 条未读告警" data-toast="3 条未读告警：模型配额、Agent 成功率、知识库索引"><span class="ic" data-icon="bell"></span></button>
+  <div class="topbar-divider"></div>
+  <div class="user-chip"><span class="avatar" id="user-avatar">系</span><span class="user-meta"><b id="user-name">admin</b><small id="user-role">系统管理员 · 演示视角</small></span></div>
+  <a class="icon-btn" href="login.html" title="退出登录" aria-label="退出登录"><span class="ic" data-icon="log-out"></span></a>
+</header>
+<main class="content">
+<div class="page-head">
+  <div><h1>对话日志</h1><p class="desc">全量会话检索、对话回放与调用链路追踪。本页为 V1 既有展示页，后端模块未立项（PRD §十），当前使用演示数据。</p></div>
+  <div class="page-actions"><span class="pill-note">V1 展示页 · 演示数据</span><button class="btn" type="button" data-toast="已导出对话日志 CSV（演示）"><span class="ic" data-icon="download"></span>导出日志</button></div>
+</div>
+<section class="metric-row cols-5" aria-label="关键指标">
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="message-square"></span>会话总数</div>
+    <div class="metric-value">482</div>
+    <div class="metric-note">近 30 天 · 已关闭 468</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="activity"></span>今日会话</div>
+    <div class="metric-value">36</div>
+    <div class="metric-note">进行中 4 · 转人工 3</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="layers"></span>平均轮次</div>
+    <div class="metric-value">4.2</div>
+    <div class="metric-note">单会话平均对话轮次</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="check-circle"></span>平均满意度</div>
+    <div class="metric-value">4.6<small>/ 5</small></div>
+    <div class="metric-note">来自 312 条会话后评价</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="bar-chart"></span>会话总成本</div>
+    <div class="metric-value">¥1,284.6</div>
+    <div class="metric-note">单会话平均 ¥2.66</div>
+  </div>
+</section>
+<div class="conv-layout">
+  <section class="panel conv-panel">
+    <div class="panel-head"><div><h2 class="panel-title">会话列表</h2><p class="panel-sub">点击任意一行切换右侧详情</p></div><span class="pill-note">展示 6 / 482</span></div>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>会话</th><th>Agent</th><th>轮次</th><th>费用</th><th>状态</th></tr></thead>
+        <tbody>
+<tr data-conv-row="C-20261218-0842" class="is-selected">
+  <td><div class="cell-stack"><span class="cell-title">企业版 50 人怎么收费？</span><span class="cell-desc mono">C-20261218-0842 · 12-18 10:24</span></div></td>
+  <td>智能客服助手</td><td class="num">4</td><td class="num">¥1.28</td>
+  <td><span class="badge b-ok"><span class="dot"></span>已完成</span></td>
+</tr><tr data-conv-row="C-20261218-0817">
+  <td><div class="cell-stack"><span class="cell-title">合同违约条款怎么界定？</span><span class="cell-desc mono">C-20261218-0817 · 12-18 09:38</span></div></td>
+  <td>合同审查助手</td><td class="num">3</td><td class="num">¥1.64</td>
+  <td><span class="badge b-ok"><span class="dot"></span>已完成</span></td>
+</tr><tr data-conv-row="C-20261218-0792">
+  <td><div class="cell-stack"><span class="cell-title">拆解上月华东区销量</span><span class="cell-desc mono">C-20261218-0792 · 12-18 09:02</span></div></td>
+  <td>数据分析师</td><td class="num">5</td><td class="num">¥0.94</td>
+  <td><span class="badge b-ok"><span class="dot"></span>已完成</span></td>
+</tr><tr data-conv-row="C-20261218-0755">
+  <td><div class="cell-stack"><span class="cell-title">退款 8,200 元如何处理</span><span class="cell-desc mono">C-20261218-0755 · 12-18 08:42</span></div></td>
+  <td>智能客服助手</td><td class="num">6</td><td class="num">¥1.72</td>
+  <td><span class="badge b-warn">转人工</span></td>
+</tr><tr data-conv-row="C-20261218-0631">
+  <td><div class="cell-stack"><span class="cell-title">生成新品小红书文案</span><span class="cell-desc mono">C-20261218-0631 · 12-18 08:08</span></div></td>
+  <td>营销文案生成</td><td class="num">2</td><td class="num">¥0.86</td>
+  <td><span class="badge b-ok"><span class="dot"></span>已完成</span></td>
+</tr><tr data-conv-row="C-20261217-0588">
+  <td><div class="cell-stack"><span class="cell-title">工单 #4821 应该分给谁</span><span class="cell-desc mono">C-20261217-0588 · 12-17 17:26</span></div></td>
+  <td>工单分派助手</td><td class="num">3</td><td class="num">¥0.62</td>
+  <td><span class="badge b-ok"><span class="dot"></span>已完成</span></td>
+</tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="foot-note"><span>共 482 条 · 第 1 / 81 页</span><div class="pager"><button type="button" aria-label="上一页" disabled>‹</button><button type="button" class="on" data-toast="分页为静态演示，不切换真实数据">1</button><button type="button" class="" data-toast="分页为静态演示，不切换真实数据">2</button><button type="button" class="" data-toast="分页为静态演示，不切换真实数据">3</button><button type="button" aria-label="下一页" data-toast="分页为静态演示，不切换真实数据">›</button></div></div>
+    <div class="subtle-note"><span class="ic" data-icon="info"></span><span>会话与消息数据来自预留表 <code>conversation</code> / <code>conversation_message</code>；当前未实现服务与路由，本页不读取真实接口。</span></div>
+  </section>
+
+  <section class="panel" aria-label="会话详情">
+    <div class="conv-detail-head">
+      <div><h3><span id="conv-id">C-20261218-0842</span><span class="badge b-ok" id="conv-status">已完成</span></h3><p><span id="conv-agent">智能客服助手 v2.3</span> · <span id="conv-meta">4 轮 · 1,284 tokens · ¥1.28 · 满意度 4.6</span></p></div>
+      <span class="pill-note">会话详情</span>
+    </div>
+    <div class="tabs" data-tab-group="convview" role="tablist" aria-label="会话详情视图">
+      <button class="tab on" type="button" role="tab" data-tab-group="convview" data-tab="thread">对话记录</button>
+      <button class="tab" type="button" role="tab" data-tab-group="convview" data-tab="trace">链路追踪</button>
+    </div>
+    <div data-tab-group="convview" data-tab-panel="thread">
+      <div class="thread" id="thread"></div>
+      <div class="mini-trace">
+        <div class="mini-trace-head"><b>执行链路</b><span>总耗时 <span id="trace-total">2.21s</span></span></div>
+        <div class="trace-bar" aria-hidden="true"><i class="tg-1"></i><i class="tg-2"></i><i class="tg-3"></i><i class="tg-4"></i></div>
+        <div class="trace-legend"><span><i class="tg-1"></i>意图识别</span><span><i class="tg-2"></i>知识检索</span><span><i class="tg-3"></i>模型生成</span><span><i class="tg-4"></i>工具调用</span><span class="muted">切换「链路追踪」查看逐步明细</span></div>
+      </div>
+    </div>
+    <div data-tab-group="convview" data-tab-panel="trace" hidden>
+      <p class="panel-sub" id="trace-legend"></p>
+      <div id="trace-steps"></div>
+    </div>
+  </section>
+</div>
+</main>
+</div>
+</div>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/conversations.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent 管理 — 辰光Agent平台</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="agents">
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="dashboard.html" aria-label="辰光 Agent 平台">
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v3.4M12 17.4v3.4M3.2 12h3.4M17.4 12h3.4M5.8 5.8l2.4 2.4M15.8 15.8l2.4 2.4M18.2 5.8l-2.4 2.4M8.2 15.8l-2.4 2.4"/></svg></span>
+    <span class="brand-copy"><b>辰光 Agent</b><small>企业智能体控制台</small></span>
+  </a>
+  <div class="side-scope"><span class="scope-dot"></span><span>生产环境</span><span class="scope-code">CN-NORTH-01</span></div>
+  <nav class="side-nav" aria-label="主导航">
+    <div class="nav-label">运营</div>
+    <a class="nav-item" href="dashboard.html" data-nav="dashboard"><span class="ic" data-icon="grid"></span><span>工作台</span></a>
+    <a class="nav-item active" href="agents.html" data-nav="agents" data-perm="agent:list"><span class="ic" data-icon="bot"></span><span>Agent 管理</span></a>
+    <a class="nav-item" href="models.html" data-nav="models" data-perm="model:list"><span class="ic" data-icon="cpu"></span><span>模型管理</span></a>
+    <div class="nav-label">知识资产</div>
+    <a class="nav-item" href="prompts.html" data-nav="prompts" data-perm="prompt:list"><span class="ic" data-icon="file-text"></span><span>Prompt 管理</span></a>
+    <a class="nav-item" href="knowledge.html" data-nav="knowledge" data-perm="knowledge:list"><span class="ic" data-icon="database"></span><span>知识库</span></a>
+    <a class="nav-item" href="tools.html" data-nav="tools" data-perm="tool:list"><span class="ic" data-icon="wrench"></span><span>工具管理</span></a>
+    <div class="nav-label">观测</div>
+    <a class="nav-item" href="conversations.html" data-nav="conversations" title="V1 既有展示页：后端模块未立项，原型保留导航入口"><span class="ic" data-icon="message-square"></span><span>对话日志</span><span class="nav-tag">展示</span></a>
+    <a class="nav-item" href="analytics.html" data-nav="analytics" title="V1 既有展示页：后端模块未立项，原型保留导航入口"><span class="ic" data-icon="bar-chart"></span><span>数据统计</span><span class="nav-tag">展示</span></a>
+    <div class="nav-label">系统治理</div>
+    <a class="nav-item" href="system-users.html" data-nav="system-users" data-perm="user:list"><span class="ic" data-icon="users"></span><span>用户管理</span></a>
+    <a class="nav-item" href="system-roles.html" data-nav="system-roles" data-perm="role:list"><span class="ic" data-icon="shield"></span><span>角色管理</span></a>
+    <a class="nav-item" href="system-permissions.html" data-nav="system-permissions" data-perm="permission:list"><span class="ic" data-icon="key"></span><span>权限矩阵</span></a>
+  </nav>
+  <div class="side-status">
+    <div class="ss-line"><i></i><span>平台服务运行正常</span></div>
+    <div class="ss-meta">9 个业务模块 · 45 项权限种子</div>
+    <div class="ss-version"><span>Console v3.0</span><span>RBAC V2</span></div>
+  </div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <nav class="crumbs" aria-label="面包屑"><span>智能体</span><span class="crumb-sep">/</span><b aria-current="page">Agent 管理</b></nav>
+  <div class="topbar-spacer"></div>
+  <button class="cmd-search" type="button" data-toast="全局搜索为演示入口：可按 Agent、知识库或会话检索">
+    <span class="ic" data-icon="search"></span><span>搜索 Agent、知识库或日志</span><kbd>⌘ K</kbd>
+  </button>
+  <label class="role-select"><span>视角</span>
+    <select id="role-select" aria-label="切换演示角色">
+      <option value="admin">admin · 系统管理员</option>
+      <option value="operator">operator · 运营人员</option>
+      <option value="user">user · 普通用户</option>
+    </select>
+  </label>
+  <button class="icon-btn has-dot" type="button" aria-label="通知" title="3 条未读告警" data-toast="3 条未读告警：模型配额、Agent 成功率、知识库索引"><span class="ic" data-icon="bell"></span></button>
+  <div class="topbar-divider"></div>
+  <div class="user-chip"><span class="avatar" id="user-avatar">系</span><span class="user-meta"><b id="user-name">admin</b><small id="user-role">系统管理员 · 演示视角</small></span></div>
+  <a class="icon-btn" href="login.html" title="退出登录" aria-label="退出登录"><span class="ic" data-icon="log-out"></span></a>
+</header>
+<main class="content">
+<div class="page-head">
+  <div><h1>Agent 管理</h1><p class="desc">全生命周期管理：配置、发布、测试与版本回滚。当前 12 个 Agent，9 个运行中。</p></div>
+  <div class="page-actions"><button class="btn btn-primary" id="btn-new-agent" type="button" data-perm="agent:create"><span class="ic" data-icon="plus"></span>新建 Agent</button></div>
+</div>
+<section class="metric-row" aria-label="关键指标">
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="bot"></span>全部 Agent</div>
+    <div class="metric-value">12</div>
+    <div class="metric-note">本月新增 <span class='delta up'>+2</span></div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="activity"></span>运行中</div>
+    <div class="metric-value">9</div>
+    <div class="metric-note">1 个降级 · 1 个草稿 · 1 个已停止</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="bar-chart"></span>7 日调用量</div>
+    <div class="metric-value">86,420</div>
+    <div class="metric-note"><span class='delta up'>↑ 12.4%</span> 环比上周</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="check-circle"></span>平均成功率</div>
+    <div class="metric-value">97.6%</div>
+    <div class="metric-note">阈值 96% · 1 个 Agent 低于阈值</div>
+  </div>
+</section>
+<div class="split-main">
+  <section class="panel">
+    <div class="panel-head"><div><h2 class="panel-title">Agent 列表</h2><p class="panel-sub">点击任意一行，在右侧切换到该 Agent 的测试对话</p></div><span class="pill-note">全部 12 · 运行 9 · 降级 1 · 草稿 1 · 停止 1</span></div>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>Agent</th><th>类型 · 模型</th><th>版本</th><th>状态</th><th>7 日调用</th><th class="right">操作</th></tr></thead>
+        <tbody>
+<tr data-agent-row="智能客服助手" class="is-selected">
+  <td><div class="name-with-avatar"><span class="agent-avatar "><span class="ic" data-icon="bot"></span></span><span class="cell-stack"><span class="cell-title">智能客服助手</span><span class="cell-desc">agent-cs-01</span></span></div></td>
+  <td><div class="tag-pair"><span class="type-tag">对话型</span><span class="cell-desc">DeepSeek-V3</span></div></td>
+  <td class="num">v2.3</td>
+  <td><span class="badge b-ok"><span class="dot"></span>运行中</span></td>
+  <td class="num">31,204</td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm js-agent-pick" type="button" data-agent="智能客服助手" data-perm="agent:test">测试</button><button class="btn btn-ghost btn-sm" type="button" data-toast="已打开「智能客服助手」配置（演示）" data-perm="agent:update">配置</button></div></td>
+</tr><tr data-agent-row="合同审查助手">
+  <td><div class="name-with-avatar"><span class="agent-avatar tone-cyan"><span class="ic" data-icon="file-text"></span></span><span class="cell-stack"><span class="cell-title">合同审查助手</span><span class="cell-desc">agent-legal-02</span></span></div></td>
+  <td><div class="tag-pair"><span class="type-tag">分析型</span><span class="cell-desc">GLM-4-Plus</span></div></td>
+  <td class="num">v3.1</td>
+  <td><span class="badge b-ok"><span class="dot"></span>运行中</span></td>
+  <td class="num">18,915</td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm js-agent-pick" type="button" data-agent="合同审查助手" data-perm="agent:test">测试</button><button class="btn btn-ghost btn-sm" type="button" data-toast="已打开「合同审查助手」配置（演示）" data-perm="agent:update">配置</button></div></td>
+</tr><tr data-agent-row="数据分析师">
+  <td><div class="name-with-avatar"><span class="agent-avatar tone-teal"><span class="ic" data-icon="bar-chart"></span></span><span class="cell-stack"><span class="cell-title">数据分析师</span><span class="cell-desc">agent-bi-03</span></span></div></td>
+  <td><div class="tag-pair"><span class="type-tag">分析型</span><span class="cell-desc">DeepSeek-R1</span></div></td>
+  <td class="num">v1.8</td>
+  <td><span class="badge b-ok"><span class="dot"></span>运行中</span></td>
+  <td class="num">14,302</td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm js-agent-pick" type="button" data-agent="数据分析师" data-perm="agent:test">测试</button><button class="btn btn-ghost btn-sm" type="button" data-toast="已打开「数据分析师」配置（演示）" data-perm="agent:update">配置</button></div></td>
+</tr><tr data-agent-row="营销文案生成">
+  <td><div class="name-with-avatar"><span class="agent-avatar tone-slate"><span class="ic" data-icon="edit"></span></span><span class="cell-stack"><span class="cell-title">营销文案生成</span><span class="cell-desc">agent-copy-04</span></span></div></td>
+  <td><div class="tag-pair"><span class="type-tag">创作型</span><span class="cell-desc">GLM-4-Plus</span></div></td>
+  <td class="num">v4.0</td>
+  <td><span class="badge b-warn"><span class="dot"></span>降级</span></td>
+  <td class="num">11,087</td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm js-agent-pick" type="button" data-agent="营销文案生成" data-perm="agent:test">测试</button><button class="btn btn-ghost btn-sm" type="button" data-toast="已打开「营销文案生成」配置（演示）" data-perm="agent:update">配置</button></div></td>
+</tr><tr data-agent-row="工单分派助手">
+  <td><div class="name-with-avatar"><span class="agent-avatar "><span class="ic" data-icon="layers"></span></span><span class="cell-stack"><span class="cell-title">工单分派助手</span><span class="cell-desc">agent-ticket-05</span></span></div></td>
+  <td><div class="tag-pair"><span class="type-tag">工具型</span><span class="cell-desc">Qwen-Max</span></div></td>
+  <td class="num">v1.5</td>
+  <td><span class="badge b-ok"><span class="dot"></span>运行中</span></td>
+  <td class="num">8,640</td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm js-agent-pick" type="button" data-agent="工单分派助手" data-perm="agent:test">测试</button><button class="btn btn-ghost btn-sm" type="button" data-toast="已打开「工单分派助手」配置（演示）" data-perm="agent:update">配置</button></div></td>
+</tr><tr data-agent-row="售前咨询助手">
+  <td><div class="name-with-avatar"><span class="agent-avatar tone-cyan"><span class="ic" data-icon="message-square"></span></span><span class="cell-stack"><span class="cell-title">售前咨询助手</span><span class="cell-desc">agent-presale-06</span></span></div></td>
+  <td><div class="tag-pair"><span class="type-tag">对话型</span><span class="cell-desc">DeepSeek-V3</span></div></td>
+  <td class="num">草稿</td>
+  <td><span class="badge b-neutral">草稿</span></td>
+  <td class="num">2,860</td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm js-agent-pick" type="button" data-agent="售前咨询助手" data-perm="agent:test">测试</button><button class="btn btn-ghost btn-sm" type="button" data-toast="已打开「售前咨询助手」配置（演示）" data-perm="agent:update">配置</button></div></td>
+</tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="foot-note"><span>共 12 个 Agent · 每页 6 条 · 第 1 / 2 页</span><div class="pager"><button type="button" aria-label="上一页" disabled>‹</button><button type="button" class="on" data-toast="分页为静态演示，不切换真实数据">1</button><button type="button" class="" data-toast="分页为静态演示，不切换真实数据">2</button><button type="button" aria-label="下一页" data-toast="分页为静态演示，不切换真实数据">›</button></div></div>
+  </section>
+
+  <aside class="panel test-panel" aria-label="Agent 实时测试">
+    <div class="panel-head"><div><h2 class="panel-title">实时测试</h2><p class="panel-sub">沙盒环境 · 不影响线上会话</p></div><span class="badge b-info">沙盒</span></div>
+    <div class="test-agent">
+      <span class="agent-avatar"><span class="ic" data-icon="bot"></span></span>
+      <div><h3 id="test-agent-name">智能客服助手</h3><p id="test-agent-meta">客服 · 对话型 · DeepSeek-V3 · v2.3</p></div>
+      <span class="badge b-ok" id="test-agent-status">运行中</span>
+    </div>
+    <div class="chat-window" id="test-thread" aria-live="polite">
+      <div class="msg user"><span class="msg-av">我</span><div><div class="bubble">公司 50 人团队升级企业版怎么收费？</div><div class="msg-meta">10:24:06</div></div></div>
+      <div class="msg ai"><span class="msg-av">AI</span><div><div class="bubble">企业版面向 50 人以上团队，按席位计费：标准席位 ¥1,680/席/年，年付享 85 折。50 人团队年付约 ¥71,400，包含专属模型配额、SSO 与审计日志。</div><div class="msg-meta">1.28s · 386 tokens · 命中「产品手册」</div></div></div>
+    </div>
+    <div class="composer" data-perm="agent:test"><input class="input" id="test-input" type="text" placeholder="向 Agent 发送测试消息…" aria-label="测试消息"><button class="btn btn-primary" id="test-send" type="button"><span class="ic" data-icon="send"></span>发送</button></div>
+    <div class="meta-chips"><span class="meta-chip">模型 <b>DeepSeek-V3</b></span><span class="meta-chip">temperature <b>0.3</b></span><span class="meta-chip">知识库 <b>产品手册</b></span><span class="meta-chip">工具 <b>quote.calculator</b></span></div>
+    <div class="subtle-note"><span class="ic" data-icon="info"></span><span>测试对话需要 <code>agent:test</code>；发布与版本回滚需要 <code>agent:publish</code>，由后端守卫统一校验。</span></div>
+  </aside>
+</div>
+
+<div class="modal-layer" id="agent-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="agent-modal-title">
+    <div class="modal-head"><div><h3 id="agent-modal-title">新建 Agent</h3><p>创建后默认为草稿，发布前不影响线上流量。</p></div><button class="icon-btn" type="button" data-close-modal="agent-modal" aria-label="关闭"><span class="ic" data-icon="x"></span></button></div>
+    <form id="new-agent-form">
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field"><label for="new-agent-name">Agent 名称 <span class="req">*</span></label><input class="input" id="new-agent-name" type="text" placeholder="例如：售前咨询助手" required></div>
+          <div class="field"><label for="new-agent-type">类型</label><select class="input" id="new-agent-type"><option>对话型</option><option>工具型</option><option>分析型</option><option>创作型</option></select></div>
+          <div class="field"><label for="new-agent-model">底层模型</label><select class="input" id="new-agent-model"><option>DeepSeek-V3</option><option>GLM-4-Plus</option><option>Qwen-Max</option><option>DeepSeek-R1</option></select></div>
+          <div class="field"><label for="new-agent-temp">温度</label><input class="input" id="new-agent-temp" type="text" value="0.3"></div>
+          <div class="field full"><label for="new-agent-prompt">系统提示词</label><textarea class="input" id="new-agent-prompt" rows="3" placeholder="描述 Agent 的角色、任务与边界…"></textarea></div>
+        </div>
+      </div>
+      <div class="modal-foot"><button class="btn" type="button" data-close-modal="agent-modal">取消</button><button class="btn btn-primary" type="submit">创建草稿</button></div>
+    </form>
+  </div>
+</div>
+</main>
+</div>
+</div>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/agents.js"></script>
+</body>
+</html>

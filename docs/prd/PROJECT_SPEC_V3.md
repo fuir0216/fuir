@@ -347,7 +347,7 @@ app/src/services/
 |------|------|----------|
 | F-C1 | 登录后并行调 `/auth/permissions` 并缓存（`permissionStore`，与 `tokenStorage` 同级）；退出时先调 `POST /auth/logout` 再清除缓存 | 断点可见缓存写入与清除；登出后权限缓存为空 |
 | F-C2 | `DashboardLayout.tsx` 侧边栏按码过滤：无对应 `:list` 的模块菜单不渲染；无 `user:list` 不显示"系统管理"分组；持有 `*` 视为命中全部。**默认策略**：无码菜单项（API密钥/审计日志/告警规则/系统配置、对话日志、数据统计）一律不渲染，二期再赋码；工作台 `/` 始终可见、`/profile`/`/settings` 不在侧边栏过滤范围（"工作台始终可见"及与"admin 全量可见"的协调口径为计划书解释，待所有者确认：见 `rbac-permission-plan.md` 风险 7 / `db-design-plan.md` 附录） | 以不含 `model:list` 的角色登录（默认种子 operator 持有全部 `:list`，验收需自建角色或临时调整，并准备对应测试账号）→ 侧边栏无"模型管理"；admin 可见全部带码菜单项 + 工作台（无码项按默认策略不渲染） |
-| F-C3 | 按钮级控制：`usePermission` 的 `can("<code>")` 控制创建/删除/发布等按钮显隐；直连 URL 访问无权限页 → 403 统一处理，展示"无权限"占位（`/403?perm=<code>`，原型 `v10_forbidden.html`；不白屏；路由与参数细化见 `rbac-permission-plan.md` / `ui-prototype-plan.md`） | 隐藏按钮的接口手工构造调用 → 前端显示 403"无权限"提示而非空白 |
+| F-C3 | 按钮级控制：`usePermission` 的 `can("<code>")` 控制创建/删除/发布等按钮显隐；直连 URL 访问无权限页 → 403 统一处理，展示"无权限"占位（`/403?perm=<code>`，原型 `docs/design/ui/forbidden.html`；不白屏；路由与参数细化见 `rbac-permission-plan.md` / `ui-prototype-plan.md`） | 隐藏按钮的接口手工构造调用 → 前端显示 403"无权限"提示而非空白 |
 
 ---
 
@@ -413,14 +413,16 @@ pytest
 
 ## 九、UI 静态原型
 
-现有原型 `docs/ui/v1_dashboard.html ~ v9_system.html`（v1 侧边栏/表格/分页 CSS 变量体系，纯静态 mock）。RBAC V2 需：
+现行 UI 原型为 `docs/design/ui/` 下 13 页「Daylight Control Room」淡蓝商用科技方案（HTML + CSS + JS 分离 + `preview/*.png` 2x 高清截图，纯静态 mock）：
 
-| 原型 | 文件名 | 内容 |
-|------|--------|------|
-| 权限管理页增强 | 扩展 `v9_system.html` | 权限树按模块分组 + 角色勾选矩阵 |
-| 403 无权限页 | 新增 `v10_forbidden.html` | 与 v1 风格一致的"无权限"占位页（F-C3） |
+| 原型页面 | 文件 | 内容 |
+|----------|------|------|
+| 权限矩阵 | `docs/design/ui/system-permissions.html` | 权限列表（45 行）+ 角色×权限矩阵（40 行，admin 40 / operator 26 / user 11）+ preview 开关 |
+| 角色 / 用户管理 | `docs/design/ui/system-roles.html`、`system-users.html` | 3 个内置角色（合计绑定 82）、用户列表与账号安全策略 |
+| 403 无权限页 | `docs/design/ui/forbidden.html` | `?perm=<code>` 缺省/非法回退 `agent:delete` 的统一无权限占位页（F-C3） |
+| 其余业务页 | `docs/design/ui/*.html` | 登录、工作台、Agent、模型、Prompt、知识库、工具、对话日志、数据统计（演示数据） |
 
-风格约束：复用 v1 同名 CSS 变量/字号/间距，不引入新样式体系；纯静态（mock 数据内嵌 JS），不引入框架。
+风格约束：商用科技主题，淡蓝色系（`--canvas #f1f6fc`、`--navy-950 #07192e`、`--brand #1d6fe8`、`--cyan #0d9eb9`），不使用红色/粉红；CSS（`css/main.css`、`css/pages.css`）与 JS（`js/*.js`）独立成文件，不内联到 HTML；`docs/ui/` 下 V1 旧原型保留作历史参考。
 
 ---
 
@@ -472,7 +474,7 @@ pytest
 | 模块实施计划书 | `docs/design/plans/`：`rbac-auth-plan.md` / `rbac-permission-plan.md` / `ui-prototype-plan.md` / `db-design-plan.md` / `assistant-plan.md` |
 | 数据库设计（概念类图 + 物理 ER 图） | `docs/design/plans/db-design-plan.md` |
 | 前端详细设计 | `app/docs/00-架构总览 ~ 10-API接口规范.md` |
-| UI 静态原型 | `docs/ui/v1~v9`（现状）；`v10_forbidden.html` 为 §九 计划产物（待实施） |
+| UI 静态原型 | `docs/design/ui/`（13 页淡蓝商用科技原型 + `preview/*.png` 高清整页截图）；`docs/ui/v1~v9` 为 V1 历史原型 |
 
 **交付流程**：所有产物执行 `/rongchuang-review-commit-push`（双审 → 用户指定 commit 消息 → 提交并推送 GitHub 远程，规则见 CLAUDE.md）。
 
@@ -490,6 +492,7 @@ pytest
 - 校对修订（2026-12-18）：按仓库源码核对并校正 §1.1/§3.2 现状与目标态标注、§3.2 路由明细；补全 §3.3 十一条流程、§3.5 现状基线及 F-A2/F-A4 判定细节；校正 §3.7 配置现状（SQLite 硬编码、`JWT_SECRET` 目标态）；§4.1 补码量口径（39 操作码 = 7 存量 + 32 新增；种子 45 行）、匹配规则、语义速查、无端点保留码；§4.2 补 72+1 例外与 F-B5 白名单；§4.4/§4.6 补错误码与内置角色口径；§5.2 路由明细、§5.4/§8.1/§七 补前端事实与约定；§6.1 预留表字段/类型口径按 V2 原文收敛
 - 计划书细化口径标注来源：`/403?perm=<code>`、`/agents/:id/chat`、二期 `cost` 口径、F-A2/F-A4 判定细节与文案、F-B3 `*` 返回规则、F-B5 白名单、F-C2 工作台/无码项口径（待确认）、73 端点映射等计划书补充内容均已在正文标注所引计划书文件（非 V2 原文，执行细节以对应计划书为准）
 - 智能助手边界（§十一）、已知缺口（§十）主体沿用 V2；§十 工作台端点按前端实际调用修正为 5 个（见上），§十一 细化路由见 `assistant-plan.md`
+- UI 原型落地（2026-12-18）：在 `docs/design/ui/` 重建 13 页淡蓝商用科技静态原型（HTML/CSS/JS 分离、每页 2x 高清 PNG、模拟数据与页面互链），并同步 §5.5 F-C3 与 §九/§十三 的原型路径口径；`docs/ui/` V1 旧原型保留
 
 ### V2（2026-12-17）
 

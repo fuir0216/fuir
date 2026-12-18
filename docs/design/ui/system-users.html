@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用户管理 — 辰光Agent平台</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="system-users">
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="dashboard.html" aria-label="辰光 Agent 平台">
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v3.4M12 17.4v3.4M3.2 12h3.4M17.4 12h3.4M5.8 5.8l2.4 2.4M15.8 15.8l2.4 2.4M18.2 5.8l-2.4 2.4M8.2 15.8l-2.4 2.4"/></svg></span>
+    <span class="brand-copy"><b>辰光 Agent</b><small>企业智能体控制台</small></span>
+  </a>
+  <div class="side-scope"><span class="scope-dot"></span><span>生产环境</span><span class="scope-code">CN-NORTH-01</span></div>
+  <nav class="side-nav" aria-label="主导航">
+    <div class="nav-label">运营</div>
+    <a class="nav-item" href="dashboard.html" data-nav="dashboard"><span class="ic" data-icon="grid"></span><span>工作台</span></a>
+    <a class="nav-item" href="agents.html" data-nav="agents" data-perm="agent:list"><span class="ic" data-icon="bot"></span><span>Agent 管理</span></a>
+    <a class="nav-item" href="models.html" data-nav="models" data-perm="model:list"><span class="ic" data-icon="cpu"></span><span>模型管理</span></a>
+    <div class="nav-label">知识资产</div>
+    <a class="nav-item" href="prompts.html" data-nav="prompts" data-perm="prompt:list"><span class="ic" data-icon="file-text"></span><span>Prompt 管理</span></a>
+    <a class="nav-item" href="knowledge.html" data-nav="knowledge" data-perm="knowledge:list"><span class="ic" data-icon="database"></span><span>知识库</span></a>
+    <a class="nav-item" href="tools.html" data-nav="tools" data-perm="tool:list"><span class="ic" data-icon="wrench"></span><span>工具管理</span></a>
+    <div class="nav-label">观测</div>
+    <a class="nav-item" href="conversations.html" data-nav="conversations" title="V1 既有展示页：后端模块未立项，原型保留导航入口"><span class="ic" data-icon="message-square"></span><span>对话日志</span><span class="nav-tag">展示</span></a>
+    <a class="nav-item" href="analytics.html" data-nav="analytics" title="V1 既有展示页：后端模块未立项，原型保留导航入口"><span class="ic" data-icon="bar-chart"></span><span>数据统计</span><span class="nav-tag">展示</span></a>
+    <div class="nav-label">系统治理</div>
+    <a class="nav-item active" href="system-users.html" data-nav="system-users" data-perm="user:list"><span class="ic" data-icon="users"></span><span>用户管理</span></a>
+    <a class="nav-item" href="system-roles.html" data-nav="system-roles" data-perm="role:list"><span class="ic" data-icon="shield"></span><span>角色管理</span></a>
+    <a class="nav-item" href="system-permissions.html" data-nav="system-permissions" data-perm="permission:list"><span class="ic" data-icon="key"></span><span>权限矩阵</span></a>
+  </nav>
+  <div class="side-status">
+    <div class="ss-line"><i></i><span>平台服务运行正常</span></div>
+    <div class="ss-meta">9 个业务模块 · 45 项权限种子</div>
+    <div class="ss-version"><span>Console v3.0</span><span>RBAC V2</span></div>
+  </div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <nav class="crumbs" aria-label="面包屑"><span>系统管理</span><span class="crumb-sep">/</span><b aria-current="page">用户管理</b></nav>
+  <div class="topbar-spacer"></div>
+  <button class="cmd-search" type="button" data-toast="全局搜索为演示入口：可按 Agent、知识库或会话检索">
+    <span class="ic" data-icon="search"></span><span>搜索 Agent、知识库或日志</span><kbd>⌘ K</kbd>
+  </button>
+  <label class="role-select"><span>视角</span>
+    <select id="role-select" aria-label="切换演示角色">
+      <option value="admin">admin · 系统管理员</option>
+      <option value="operator">operator · 运营人员</option>
+      <option value="user">user · 普通用户</option>
+    </select>
+  </label>
+  <button class="icon-btn has-dot" type="button" aria-label="通知" title="3 条未读告警" data-toast="3 条未读告警：模型配额、Agent 成功率、知识库索引"><span class="ic" data-icon="bell"></span></button>
+  <div class="topbar-divider"></div>
+  <div class="user-chip"><span class="avatar" id="user-avatar">系</span><span class="user-meta"><b id="user-name">admin</b><small id="user-role">系统管理员 · 演示视角</small></span></div>
+  <a class="icon-btn" href="login.html" title="退出登录" aria-label="退出登录"><span class="ic" data-icon="log-out"></span></a>
+</header>
+<main class="content">
+<div class="page-head">
+  <div><h1>用户管理</h1><p class="desc">管理平台账号、启用状态与角色绑定。种子默认仅预置 admin，其余为演示数据（共 14 个账号）。</p></div>
+  <div class="page-actions"><button class="btn btn-primary" id="btn-new-user" type="button" data-perm="user:create"><span class="ic" data-icon="plus"></span>新建用户</button></div>
+</div>
+<nav class="module-tabs" aria-label="系统管理模块">
+  <a class="on" href="system-users.html" aria-current="page"><span class="ic" data-icon="users"></span><span>用户管理</span></a><a class="" href="system-roles.html"><span class="ic" data-icon="shield"></span><span>角色管理</span></a><a class="" href="system-permissions.html"><span class="ic" data-icon="key"></span><span>权限矩阵</span></a>
+  <span class="tabs-note">RBAC V2 <code>45</code> 项权限种子</span>
+</nav>
+<section class="metric-row" aria-label="关键指标">
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="users"></span>用户总数</div>
+    <div class="metric-value">14</div>
+    <div class="metric-note">种子仅预置 admin，其余为演示账号</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="check-circle"></span>启用</div>
+    <div class="metric-value">11</div>
+    <div class="metric-note">可正常登录</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="lock"></span>锁定</div>
+    <div class="metric-value">1</div>
+    <div class="metric-note">连续 5 次错密后锁定 15 分钟</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="shield-off"></span>已停用</div>
+    <div class="metric-value">2</div>
+    <div class="metric-note">持旧 token 请求返回 401</div>
+  </div>
+</section>
+<div class="grid-12">
+  <section class="panel span-8">
+    <div class="toolbar">
+      <div class="search-field"><span class="ic" data-icon="search"></span><input id="user-search" type="search" placeholder="搜索用户名或邮箱…" aria-label="搜索用户"></div>
+      <button class="chip on js-user-filter" type="button" data-filter="all">全部 <span class="n">14</span></button>
+      <button class="chip js-user-filter" type="button" data-filter="active">启用 <span class="n">11</span></button>
+      <button class="chip js-user-filter" type="button" data-filter="locked">锁定 <span class="n">1</span></button>
+      <button class="chip js-user-filter" type="button" data-filter="disabled">停用 <span class="n">2</span></button>
+      <div class="spacer"></div>
+      <span class="pill-note" id="user-count">显示 6 条 · 演示账号 6 个 / 共 14 个</span>
+    </div>
+    <div class="table-wrap">
+      <table class="tbl" id="user-table">
+        <thead><tr><th>用户</th><th>角色</th><th>状态</th><th>最近登录</th><th class="right">操作</th></tr></thead>
+        <tbody>
+<tr data-user-row data-status="active">
+  <td><div class="name-with-avatar"><span class="avatar avatar-sm ">系</span><div class="cell-stack"><span class="cell-title">admin <span class="badge b-info">超管</span></span><span class="cell-desc">系统管理员 · admin@corp.com</span></div></div></td>
+  <td><span class="badge b-info">admin</span></td>
+  <td><span class="badge b-ok"><span class="dot"></span>启用</span></td><td class="muted">今天 09:31</td>
+  <td><div class="row-actions"><span class="pill-note">内置账号</span><button class="btn btn-ghost btn-sm" type="button" data-perm="user:update" data-toast="编辑 admin 资料（演示）">编辑</button></div></td>
+</tr><tr data-user-row data-status="active">
+  <td><div class="name-with-avatar"><span class="avatar avatar-sm tone-cyan">运</span><div class="cell-stack"><span class="cell-title">operator</span><span class="cell-desc">运营人员 · operator@corp.com</span></div></div></td>
+  <td><span class="badge b-info">operator</span></td>
+  <td><span class="badge b-ok"><span class="dot"></span>启用</span></td><td class="muted">今天 08:57</td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-perm="user:update" data-toast="编辑用户 operator 资料（演示）">编辑</button><button class="btn btn-ghost btn-sm" type="button" data-perm="user:assign" data-toast="已打开 operator 的角色分配（演示）">分配角色</button><button class="btn btn-ghost btn-sm" type="button" data-perm="user:delete" data-warn data-toast="确认删除用户 operator（演示）">删除</button></div></td>
+</tr><tr data-user-row data-status="active">
+  <td><div class="name-with-avatar"><span class="avatar avatar-sm tone-teal">赵</span><div class="cell-stack"><span class="cell-title">zhaolei</span><span class="cell-desc">赵磊 · zhaolei@corp.com</span></div></div></td>
+  <td><span class="badge b-info">operator</span></td>
+  <td><span class="badge b-ok"><span class="dot"></span>启用</span></td><td class="muted">昨天 17:44</td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-perm="user:update" data-toast="编辑用户 zhaolei 资料（演示）">编辑</button><button class="btn btn-ghost btn-sm" type="button" data-perm="user:assign" data-toast="已打开 zhaolei 的角色分配（演示）">分配角色</button><button class="btn btn-ghost btn-sm" type="button" data-perm="user:delete" data-warn data-toast="确认删除用户 zhaolei（演示）">删除</button></div></td>
+</tr><tr data-user-row data-status="locked">
+  <td><div class="name-with-avatar"><span class="avatar avatar-sm tone-slate">秦</span><div class="cell-stack"><span class="cell-title">qinan</span><span class="cell-desc">秦安 · qinan@corp.com</span></div></div></td>
+  <td><span class="badge b-info">user</span></td>
+  <td><span class="badge b-warn"><span class="dot"></span>锁定至 14:20</span></td><td class="muted">今天 14:02</td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-perm="user:update" data-toast="已解锁用户 qinan（演示）">解锁</button><button class="btn btn-ghost btn-sm" type="button" data-perm="user:assign" data-toast="已打开 qinan 的角色分配（演示）">分配角色</button><button class="btn btn-ghost btn-sm" type="button" data-perm="user:delete" data-warn data-toast="确认删除用户 qinan（演示）">删除</button></div></td>
+</tr><tr data-user-row data-status="active">
+  <td><div class="name-with-avatar"><span class="avatar avatar-sm ">刘</span><div class="cell-stack"><span class="cell-title">liuyang</span><span class="cell-desc">刘洋 · liuyang@corp.com</span></div></div></td>
+  <td><span class="badge b-info">user</span></td>
+  <td><span class="badge b-ok"><span class="dot"></span>启用</span></td><td class="muted">12-16 20:31</td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-perm="user:update" data-toast="编辑用户 liuyang 资料（演示）">编辑</button><button class="btn btn-ghost btn-sm" type="button" data-perm="user:assign" data-toast="已打开 liuyang 的角色分配（演示）">分配角色</button><button class="btn btn-ghost btn-sm" type="button" data-perm="user:delete" data-warn data-toast="确认删除用户 liuyang（演示）">删除</button></div></td>
+</tr><tr data-user-row data-status="disabled">
+  <td><div class="name-with-avatar"><span class="avatar avatar-sm tone-cyan">访</span><div class="cell-stack"><span class="cell-title">guest07</span><span class="cell-desc">访客 07 · guest07@corp.com</span></div></div></td>
+  <td><span class="badge b-info">user</span></td>
+  <td><span class="badge b-neutral">停用</span></td><td class="muted">11-30 10:12</td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-perm="user:update" data-toast="已启用用户 guest07（演示）">启用</button><button class="btn btn-ghost btn-sm" type="button" data-perm="user:delete" data-warn data-toast="确认删除用户 guest07（演示）">删除</button></div></td>
+</tr>
+          <tr id="user-empty" hidden><td colspan="5"><div class="empty-state">没有匹配的用户，请调整筛选或搜索关键词。</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="foot-note"><span>共 14 个账号 · 第 1 / 3 页</span><div class="pager"><button type="button" aria-label="上一页" disabled>‹</button><button type="button" class="on" data-toast="分页为静态演示，不切换真实数据">1</button><button type="button" class="" data-toast="分页为静态演示，不切换真实数据">2</button><button type="button" class="" data-toast="分页为静态演示，不切换真实数据">3</button><button type="button" aria-label="下一页" data-toast="分页为静态演示，不切换真实数据">›</button></div></div>
+  </section>
+  <div class="stack span-4">
+    <section class="panel">
+      <div class="panel-head"><div><h2 class="panel-title">账号安全策略</h2><p class="panel-sub">RBAC V2 认证口径</p></div><span class="ic" data-icon="shield"></span></div>
+      <div class="sec-list">
+        <div class="sec-item"><span class="sec-icon"><span class="ic" data-icon="lock"></span></span><div><b>登录失败锁定</b><span>连续 5 次密码错误锁定 15 分钟；锁定期内直接拒绝，不消耗验证码。</span></div></div>
+        <div class="sec-item"><span class="sec-icon"><span class="ic" data-icon="clock"></span></span><div><b>会话有效期</b><span>JWT 30 分钟过期；payload 含 jti，登出后写入 Redis 黑名单。</span></div></div>
+        <div class="sec-item"><span class="sec-icon"><span class="ic" data-icon="key"></span></span><div><b>密码存储</b><span>bcrypt 哈希存储，不落明文、不可逆。</span></div></div>
+        <div class="sec-item"><span class="sec-icon"><span class="ic" data-icon="shield-off"></span></span><div><b>禁用/删除即时失效</b><span>用户被禁用或删除后，持未过期旧 token 请求受保护接口返回 401。</span></div></div>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><h2 class="panel-title">角色分布</h2><p class="panel-sub">14 个演示账号</p></div><span class="pill-note">3 个内置角色</span></div>
+      <div class="bar-list">
+        <div class="bar-row"><div class="bar-head"><span><i></i>admin · 系统管理员</span><b>1 人</b></div><div class="meter"><i class="w-8"></i></div></div>
+        <div class="bar-row"><div class="bar-head"><span><i></i>operator · 运营人员</span><b>8 人</b></div><div class="meter"><i class="cyan w-55"></i></div></div>
+        <div class="bar-row"><div class="bar-head"><span><i></i>user · 普通用户</span><b>5 人</b></div><div class="meter"><i class="slate w-36"></i></div></div>
+      </div>
+      <div class="subtle-note"><span class="ic" data-icon="info"></span><span>账号默认无自助注册入口，由 admin 创建并分配角色；分配角色需要 <code>user:assign</code>。</span></div>
+    </section>
+  </div>
+</div>
+
+<div class="modal-layer" id="user-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="user-modal-title">
+    <div class="modal-head"><div><h3 id="user-modal-title">新建用户</h3><p>创建后可继续分配角色；初始密码需用户首次登录后修改。</p></div><button class="icon-btn" type="button" data-close-modal="user-modal" aria-label="关闭"><span class="ic" data-icon="x"></span></button></div>
+    <form id="new-user-form">
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field"><label for="new-username">用户名 <span class="req">*</span></label><input class="input" id="new-username" type="text" placeholder="例如：zhaolei" required></div>
+          <div class="field"><label for="new-email">邮箱 <span class="req">*</span></label><input class="input" id="new-email" type="email" placeholder="name@corp.com" required></div>
+          <div class="field"><label for="new-password">初始密码 <span class="req">*</span></label><input class="input" id="new-password" type="password" placeholder="至少 6 位" required></div>
+          <div class="field"><label for="new-role">分配角色</label><select class="input" id="new-role"><option value="operator">operator · 运营人员</option><option value="user">user · 普通用户</option></select><div class="hint">admin 为内置管理员角色，不直接分配给普通账号。</div></div>
+          <div class="field full"><label class="check-row"><input type="checkbox" checked> 创建后立即启用账号</label></div>
+        </div>
+      </div>
+      <div class="modal-foot"><button class="btn" type="button" data-close-modal="user-modal">取消</button><button class="btn btn-primary" type="submit">创建用户</button></div>
+    </form>
+  </div>
+</div>
+</main>
+</div>
+</div>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/system-users.js"></script>
+</body>
+</html>

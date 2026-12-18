@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>角色管理 — 辰光Agent平台</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="system-roles">
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="dashboard.html" aria-label="辰光 Agent 平台">
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v3.4M12 17.4v3.4M3.2 12h3.4M17.4 12h3.4M5.8 5.8l2.4 2.4M15.8 15.8l2.4 2.4M18.2 5.8l-2.4 2.4M8.2 15.8l-2.4 2.4"/></svg></span>
+    <span class="brand-copy"><b>辰光 Agent</b><small>企业智能体控制台</small></span>
+  </a>
+  <div class="side-scope"><span class="scope-dot"></span><span>生产环境</span><span class="scope-code">CN-NORTH-01</span></div>
+  <nav class="side-nav" aria-label="主导航">
+    <div class="nav-label">运营</div>
+    <a class="nav-item" href="dashboard.html" data-nav="dashboard"><span class="ic" data-icon="grid"></span><span>工作台</span></a>
+    <a class="nav-item" href="agents.html" data-nav="agents" data-perm="agent:list"><span class="ic" data-icon="bot"></span><span>Agent 管理</span></a>
+    <a class="nav-item" href="models.html" data-nav="models" data-perm="model:list"><span class="ic" data-icon="cpu"></span><span>模型管理</span></a>
+    <div class="nav-label">知识资产</div>
+    <a class="nav-item" href="prompts.html" data-nav="prompts" data-perm="prompt:list"><span class="ic" data-icon="file-text"></span><span>Prompt 管理</span></a>
+    <a class="nav-item" href="knowledge.html" data-nav="knowledge" data-perm="knowledge:list"><span class="ic" data-icon="database"></span><span>知识库</span></a>
+    <a class="nav-item" href="tools.html" data-nav="tools" data-perm="tool:list"><span class="ic" data-icon="wrench"></span><span>工具管理</span></a>
+    <div class="nav-label">观测</div>
+    <a class="nav-item" href="conversations.html" data-nav="conversations" title="V1 既有展示页：后端模块未立项，原型保留导航入口"><span class="ic" data-icon="message-square"></span><span>对话日志</span><span class="nav-tag">展示</span></a>
+    <a class="nav-item" href="analytics.html" data-nav="analytics" title="V1 既有展示页：后端模块未立项，原型保留导航入口"><span class="ic" data-icon="bar-chart"></span><span>数据统计</span><span class="nav-tag">展示</span></a>
+    <div class="nav-label">系统治理</div>
+    <a class="nav-item" href="system-users.html" data-nav="system-users" data-perm="user:list"><span class="ic" data-icon="users"></span><span>用户管理</span></a>
+    <a class="nav-item active" href="system-roles.html" data-nav="system-roles" data-perm="role:list"><span class="ic" data-icon="shield"></span><span>角色管理</span></a>
+    <a class="nav-item" href="system-permissions.html" data-nav="system-permissions" data-perm="permission:list"><span class="ic" data-icon="key"></span><span>权限矩阵</span></a>
+  </nav>
+  <div class="side-status">
+    <div class="ss-line"><i></i><span>平台服务运行正常</span></div>
+    <div class="ss-meta">9 个业务模块 · 45 项权限种子</div>
+    <div class="ss-version"><span>Console v3.0</span><span>RBAC V2</span></div>
+  </div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <nav class="crumbs" aria-label="面包屑"><span>系统管理</span><span class="crumb-sep">/</span><b aria-current="page">角色管理</b></nav>
+  <div class="topbar-spacer"></div>
+  <button class="cmd-search" type="button" data-toast="全局搜索为演示入口：可按 Agent、知识库或会话检索">
+    <span class="ic" data-icon="search"></span><span>搜索 Agent、知识库或日志</span><kbd>⌘ K</kbd>
+  </button>
+  <label class="role-select"><span>视角</span>
+    <select id="role-select" aria-label="切换演示角色">
+      <option value="admin">admin · 系统管理员</option>
+      <option value="operator">operator · 运营人员</option>
+      <option value="user">user · 普通用户</option>
+    </select>
+  </label>
+  <button class="icon-btn has-dot" type="button" aria-label="通知" title="3 条未读告警" data-toast="3 条未读告警：模型配额、Agent 成功率、知识库索引"><span class="ic" data-icon="bell"></span></button>
+  <div class="topbar-divider"></div>
+  <div class="user-chip"><span class="avatar" id="user-avatar">系</span><span class="user-meta"><b id="user-name">admin</b><small id="user-role">系统管理员 · 演示视角</small></span></div>
+  <a class="icon-btn" href="login.html" title="退出登录" aria-label="退出登录"><span class="ic" data-icon="log-out"></span></a>
+</header>
+<main class="content">
+<div class="page-head">
+  <div><h1>角色管理</h1><p class="desc">内置角色受 is_system 保护不可删除；自定义角色可按操作级权限码精细授权。</p></div>
+  <div class="page-actions"><button class="btn btn-primary" id="btn-new-role" type="button" data-perm="role:manage"><span class="ic" data-icon="plus"></span>新建角色</button></div>
+</div>
+<nav class="module-tabs" aria-label="系统管理模块">
+  <a class="" href="system-users.html"><span class="ic" data-icon="users"></span><span>用户管理</span></a><a class="on" href="system-roles.html" aria-current="page"><span class="ic" data-icon="shield"></span><span>角色管理</span></a><a class="" href="system-permissions.html"><span class="ic" data-icon="key"></span><span>权限矩阵</span></a>
+  <span class="tabs-note">RBAC V2 <code>45</code> 项权限种子</span>
+</nav>
+<section class="metric-row" aria-label="关键指标">
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="shield"></span>角色总数</div>
+    <div class="metric-value">3</div>
+    <div class="metric-note">admin / operator / user</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="lock"></span>内置角色</div>
+    <div class="metric-value">3</div>
+    <div class="metric-note">is_system = true · 禁止删除</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="users"></span>自定义角色</div>
+    <div class="metric-value">0</div>
+    <div class="metric-note">可由「新建角色」创建，默认空权限</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label"><span class="ic" data-icon="key"></span>权限绑定</div>
+    <div class="metric-value">82</div>
+    <div class="metric-note">admin 45 + operator 26 + user 11</div>
+  </div>
+</section>
+<div class="grid-12">
+  <section class="panel span-8">
+    <div class="panel-head"><div><h2 class="panel-title">角色列表</h2><p class="panel-sub">删除内置角色时，后端在 role:manage 放行后返回错误码 10006</p></div><a class="link" href="system-permissions.html">打开权限矩阵 <span class="ic ic-sm" data-icon="chevron-right"></span></a></div>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>角色</th><th>标识</th><th>类型</th><th>权限数</th><th>用户数</th><th class="right">操作</th></tr></thead>
+        <tbody>
+<tr>
+  <td><div class="cell-stack"><span class="cell-title">系统管理员</span><span class="cell-desc">角色显示名</span></div></td>
+  <td><code class="code">admin</code></td>
+  <td><span class="badge b-info">内置</span></td>
+  <td><span class="num">*</span><div class="cell-desc">45 行绑定（含 5 个存量通配）</div></td>
+  <td class="num">1</td>
+  <td><div class="row-actions"><a class="btn btn-ghost btn-sm" href="system-permissions.html" data-perm="role:manage">配置权限</a><span class="btn btn-ghost btn-sm is-disabled" aria-disabled="true" title="内置角色不可删除（错误码 10006）" data-perm="role:manage">删除</span></div></td>
+</tr><tr>
+  <td><div class="cell-stack"><span class="cell-title">运营人员</span><span class="cell-desc">角色显示名</span></div></td>
+  <td><code class="code">operator</code></td>
+  <td><span class="badge b-info">内置</span></td>
+  <td><span class="num">26</span><div class="cell-desc">9 个 :list + 17 个写/使用码</div></td>
+  <td class="num">8</td>
+  <td><div class="row-actions"><a class="btn btn-ghost btn-sm" href="system-permissions.html" data-perm="role:manage">配置权限</a><span class="btn btn-ghost btn-sm is-disabled" aria-disabled="true" title="内置角色不可删除（错误码 10006）" data-perm="role:manage">删除</span></div></td>
+</tr><tr>
+  <td><div class="cell-stack"><span class="cell-title">普通用户</span><span class="cell-desc">角色显示名</span></div></td>
+  <td><code class="code">user</code></td>
+  <td><span class="badge b-info">内置</span></td>
+  <td><span class="num">11</span><div class="cell-desc">9 个 :list + knowledge:search + tool:test</div></td>
+  <td class="num">5</td>
+  <td><div class="row-actions"><a class="btn btn-ghost btn-sm" href="system-permissions.html" data-perm="role:manage">配置权限</a><span class="btn btn-ghost btn-sm is-disabled" aria-disabled="true" title="内置角色不可删除（错误码 10006）" data-perm="role:manage">删除</span></div></td>
+</tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="foot-note"><span>权限数：admin 绑定 45 行（含 5 个存量通配与 <code>*</code>）；矩阵勾选口径为 admin 40 / operator 26 / user 11，绑定合计 82</span><a class="link" href="system-permissions.html#matrix">核对矩阵口径</a></div>
+  </section>
+
+  <div class="stack span-4">
+    <section class="panel">
+      <div class="panel-head"><div><h2 class="panel-title">权限模型</h2><p class="panel-sub">用户 → 角色 → 权限码</p></div><span class="ic" data-icon="git-branch"></span></div>
+      <div class="role-model-flow">
+        <div class="rm-step"><span class="rm-num">01</span><div><b>用户 User</b><span>账号通过 user_roles 关联一个或多个角色；is_superuser=true 直通全部权限判定。</span></div></div>
+        <div class="rm-step"><span class="rm-num">02</span><div><b>角色 Role</b><span>角色聚合权限码；is_system=true 的内置角色（admin / operator / user）禁止删除。</span></div></div>
+        <div class="rm-step"><span class="rm-num">03</span><div><b>权限码 Permission</b><span>39 个操作级码 + 5 个存量通配码 + 1 个全局 <code>*</code>，共 45 行种子；按 <code>role_permissions</code> 绑定。</span></div></div>
+      </div>
+      <div class="subtle-note"><span class="ic" data-icon="info"></span><span>后端守卫链：token 有效（含黑名单）→ 用户存在且启用 → is_superuser 直通 → 权限集合匹配所需码。前端隐藏仅用于体验层收敛。</span></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><h2 class="panel-title">403 占位页预览</h2><p class="panel-sub">F-C3 统一无权限处理</p></div><span class="ic" data-icon="shield-off"></span></div>
+      <p class="panel-sub">缺少 <code>agent:delete</code> 的用户调用删除接口时，前端跳转至 <code>/403?perm=agent:delete</code> 并展示所需权限码，不白屏。</p>
+      <div class="row-actions"><a class="btn btn-sm btn-soft" href="forbidden.html?perm=agent:delete"><span class="ic" data-icon="arrow-up-right"></span>打开 403 原型</a><a class="btn btn-sm" href="forbidden.html?perm=role:manage">role:manage 示例</a></div>
+    </section>
+  </div>
+</div>
+
+<div class="section-head"><div><h2>角色权限摘要</h2><p>各内置角色在 9 个模块上的操作码覆盖情况（已勾选 / 模块操作码总数）</p></div><a class="link" href="system-permissions.html">查看完整矩阵</a></div>
+<div class="role-summary-grid">
+  <div class="role-summary"><div class="rs-head"><b>系统管理员</b><code>admin</code><span class="badge b-info">内置 · 全量</span></div><p class="rs-desc">拥有全部权限，种子绑定 45 行（含 5 个存量通配与 *），矩阵显示 40 行全勾且只读。</p><div class="rs-counts"><div><b>45</b><span>绑定行</span></div><div><b>40</b><span>矩阵勾选</span></div><div><b>9</b><span>覆盖模块</span></div></div><div class="rs-modules"><span class="rs-mod full">* 全量权限</span><span class="rs-mod full">9 个模块</span><span class="rs-mod full">5 个存量通配</span></div></div>
+  <div class="role-summary"><div class="rs-head"><b>运营人员</b><code>operator</code><span class="badge b-info">内置</span></div><p class="rs-desc">覆盖 9 个模块只读与日常业务写操作，共 26 个操作级码；不含角色/权限管理与供应商管理。</p><div class="rs-counts"><div><b>26</b><span>绑定行</span></div><div><b>26</b><span>矩阵勾选</span></div><div><b>9</b><span>覆盖模块</span></div></div><div class="rs-modules"><span class="rs-mod">user 1/5</span><span class="rs-mod">role 1/3</span><span class="rs-mod">permission 1/2</span><span class="rs-mod full">agent 6/6</span><span class="rs-mod full">model 5/5</span><span class="rs-mod">provider 1/2</span><span class="rs-mod">prompt 4/5</span><span class="rs-mod">knowledge 4/6</span><span class="rs-mod">tool 3/5</span></div></div>
+  <div class="role-summary"><div class="rs-head"><b>普通用户</b><code>user</code><span class="badge b-info">内置</span></div><p class="rs-desc">只读加使用：9 个 :list 码 + knowledge:search + tool:test，共 11 个操作级码。</p><div class="rs-counts"><div><b>11</b><span>绑定行</span></div><div><b>11</b><span>矩阵勾选</span></div><div><b>9</b><span>覆盖模块</span></div></div><div class="rs-modules"><span class="rs-mod">user 1/5</span><span class="rs-mod">role 1/3</span><span class="rs-mod">permission 1/2</span><span class="rs-mod">agent 1/6</span><span class="rs-mod">model 1/5</span><span class="rs-mod">provider 1/2</span><span class="rs-mod">prompt 1/5</span><span class="rs-mod">knowledge 2/6</span><span class="rs-mod">tool 2/5</span></div></div>
+</div>
+
+<div class="modal-layer" id="role-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="role-modal-title">
+    <div class="modal-head"><div><h3 id="role-modal-title">新建角色</h3><p>自定义角色创建后默认为空权限，可在权限矩阵中逐项勾选。</p></div><button class="icon-btn" type="button" data-close-modal="role-modal" aria-label="关闭"><span class="ic" data-icon="x"></span></button></div>
+    <form id="new-role-form">
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field"><label for="new-role-code">角色编码 <span class="req">*</span></label><input class="input" id="new-role-code" type="text" placeholder="例如：auditor" required></div>
+          <div class="field"><label for="new-role-name">角色名称 <span class="req">*</span></label><input class="input" id="new-role-name" type="text" placeholder="例如：审计员" required></div>
+          <div class="field full"><label for="new-role-desc">描述</label><textarea class="input" id="new-role-desc" rows="2" placeholder="说明该角色的职责边界…"></textarea></div>
+        </div>
+        <div class="subtle-note"><span class="ic" data-icon="info"></span><span>新角色的 <code>is_system</code> 恒为 false；内置角色（admin / operator / user）由种子维护，不可删除。</span></div>
+      </div>
+      <div class="modal-foot"><button class="btn" type="button" data-close-modal="role-modal">取消</button><button class="btn btn-primary" type="submit">创建角色</button></div>
+    </form>
+  </div>
+</div>
+</main>
+</div>
+</div>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/system-roles.js"></script>
+</body>
+</html>

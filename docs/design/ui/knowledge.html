@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知识库 — 辰光Agent平台</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="knowledge">
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="dashboard.html" aria-label="辰光 Agent 平台">
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v3.4M12 17.4v3.4M3.2 12h3.4M17.4 12h3.4M5.8 5.8l2.4 2.4M15.8 15.8l2.4 2.4M18.2 5.8l-2.4 2.4M8.2 15.8l-2.4 2.4"/></svg></span>
+    <span class="brand-copy"><b>辰光 Agent</b><small>企业智能体控制台</small></span>
+  </a>
+  <div class="side-scope"><span class="scope-dot"></span><span>生产环境</span><span class="scope-code">CN-NORTH-01</span></div>
+  <nav class="side-nav" aria-label="主导航">
+    <div class="nav-label">运营</div>
+    <a class="nav-item" href="dashboard.html" data-nav="dashboard"><span class="ic" data-icon="grid"></span><span>工作台</span></a>
+    <a class="nav-item" href="agents.html" data-nav="agents" data-perm="agent:list"><span class="ic" data-icon="bot"></span><span>Agent 管理</span></a>
+    <a class="nav-item" href="models.html" data-nav="models" data-perm="model:list"><span class="ic" data-icon="cpu"></span><span>模型管理</span></a>
+    <div class="nav-label">知识资产</div>
+    <a class="nav-item" href="prompts.html" data-nav="prompts" data-perm="prompt:list"><span class="ic" data-icon="file-text"></span><span>Prompt 管理</span></a>
+    <a class="nav-item active" href="knowledge.html" data-nav="knowledge" data-perm="knowledge:list"><span class="ic" data-icon="database"></span><span>知识库</span></a>
+    <a class="nav-item" href="tools.html" data-nav="tools" data-perm="tool:list"><span class="ic" data-icon="wrench"></span><span>工具管理</span></a>
+    <div class="nav-label">观测</div>
+    <a class="nav-item" href="conversations.html" data-nav="conversations" title="V1 既有展示页：后端模块未立项，原型保留导航入口"><span class="ic" data-icon="message-square"></span><span>对话日志</span><span class="nav-tag">展示</span></a>
+    <a class="nav-item" href="analytics.html" data-nav="analytics" title="V1 既有展示页：后端模块未立项，原型保留导航入口"><span class="ic" data-icon="bar-chart"></span><span>数据统计</span><span class="nav-tag">展示</span></a>
+    <div class="nav-label">系统治理</div>
+    <a class="nav-item" href="system-users.html" data-nav="system-users" data-perm="user:list"><span class="ic" data-icon="users"></span><span>用户管理</span></a>
+    <a class="nav-item" href="system-roles.html" data-nav="system-roles" data-perm="role:list"><span class="ic" data-icon="shield"></span><span>角色管理</span></a>
+    <a class="nav-item" href="system-permissions.html" data-nav="system-permissions" data-perm="permission:list"><span class="ic" data-icon="key"></span><span>权限矩阵</span></a>
+  </nav>
+  <div class="side-status">
+    <div class="ss-line"><i></i><span>平台服务运行正常</span></div>
+    <div class="ss-meta">9 个业务模块 · 45 项权限种子</div>
+    <div class="ss-version"><span>Console v3.0</span><span>RBAC V2</span></div>
+  </div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <nav class="crumbs" aria-label="面包屑"><span>资源</span><span class="crumb-sep">/</span><b aria-current="page">知识库</b></nav>
+  <div class="topbar-spacer"></div>
+  <button class="cmd-search" type="button" data-toast="全局搜索为演示入口：可按 Agent、知识库或会话检索">
+    <span class="ic" data-icon="search"></span><span>搜索 Agent、知识库或日志</span><kbd>⌘ K</kbd>
+  </button>
+  <label class="role-select"><span>视角</span>
+    <select id="role-select" aria-label="切换演示角色">
+      <option value="admin">admin · 系统管理员</option>
+      <option value="operator">operator · 运营人员</option>
+      <option value="user">user · 普通用户</option>
+    </select>
+  </label>
+  <button class="icon-btn has-dot" type="button" aria-label="通知" title="3 条未读告警" data-toast="3 条未读告警：模型配额、Agent 成功率、知识库索引"><span class="ic" data-icon="bell"></span></button>
+  <div class="topbar-divider"></div>
+  <div class="user-chip"><span class="avatar" id="user-avatar">系</span><span class="user-meta"><b id="user-name">admin</b><small id="user-role">系统管理员 · 演示视角</small></span></div>
+  <a class="icon-btn" href="login.html" title="退出登录" aria-label="退出登录"><span class="ic" data-icon="log-out"></span></a>
+</header>
+<main class="content">
+<div class="page-head">
+  <div><h1>知识库</h1><p class="desc">RAG 知识库、文档解析与召回测试的统一工作区。当前 4 个知识库，3 个可用于检索。</p></div>
+  <div class="page-actions"><button class="btn btn-primary" type="button" data-perm="knowledge:create" data-toast="新建知识库为演示操作（knowledge:create）"><span class="ic" data-icon="plus"></span>新建知识库</button></div>
+</div>
+<div class="kb-layout">
+  <aside class="panel kb-side" aria-label="知识库列表">
+    <div class="panel-head"><h2 class="panel-title">知识库</h2><span class="pill-note">4 个</span></div>
+    <div class="search-field"><span class="ic" data-icon="search"></span><input id="kb-search" type="search" placeholder="搜索知识库…" aria-label="搜索知识库"></div>
+    <div class="kb-list">
+<button class="kb-item on" type="button" data-kb-name="产品手册" data-kb-desc="面向售前与客服的产品能力、版本差异与计费说明">
+  <span class="kb-item-top"><span class="kb-glyph"><span class="ic" data-icon="database"></span></span><span class="kb-name">产品手册</span><span class="kb-status badge b-ok"><span class="dot"></span>就绪</span></span>
+  <span class="kb-meta">36 文档 · 1,842 分段<br>更新 12-15 · 1024 维向量</span>
+  
+</button><button class="kb-item" type="button" data-kb-name="售后 FAQ" data-kb-desc="退款、换货、发票与保修政策的常见问题集合">
+  <span class="kb-item-top"><span class="kb-glyph"><span class="ic" data-icon="database"></span></span><span class="kb-name">售后 FAQ</span><span class="kb-status badge b-ok"><span class="dot"></span>就绪</span></span>
+  <span class="kb-meta">18 文档 · 628 分段<br>更新 12-12 · 召回阈值 0.78</span>
+  
+</button><button class="kb-item" type="button" data-kb-name="合同范本库" data-kb-desc="采购、服务与保密协议的审查基线及风险条款">
+  <span class="kb-item-top"><span class="kb-glyph"><span class="ic" data-icon="database"></span></span><span class="kb-name">合同范本库</span><span class="kb-status badge b-warn"><span class="dot"></span>索引中</span></span>
+  <span class="kb-meta">42 文档 · 1,204 分段<br>已解析 32 / 42 · 索引 68%</span>
+  <span class="meter"><i class="w-68"></i></span>
+</button><button class="kb-item" type="button" data-kb-name="财务制度" data-kb-desc="报销、差旅与费用审批制度（尚未导入文档）">
+  <span class="kb-item-top"><span class="kb-glyph"><span class="ic" data-icon="database"></span></span><span class="kb-name">财务制度</span><span class="kb-status badge b-neutral">空</span></span>
+  <span class="kb-meta">0 文档 · 0 分段<br>等待上传文档并初始化索引</span>
+  
+</button>
+    </div>
+    <div class="subtle-note"><span class="ic" data-icon="info"></span><span>检索测试需要 <code>knowledge:search</code>；文档上传、重试与分段写操作归 <code>knowledge:doc</code>。</span></div>
+  </aside>
+
+  <section class="panel" aria-label="知识库详情">
+    <div class="kb-detail-head">
+      <div><h2><span id="kb-title">产品手册</span> <span class="badge b-ok"><span class="dot"></span>就绪</span></h2><p id="kb-desc">面向售前与客服的产品能力、版本差异与计费说明</p></div>
+      <div class="kb-head-stats"><div><b>36</b><span>文档</span></div><div><b>1,842</b><span>分段</span></div><div><b>1024</b><span>向量维度</span></div><div><b>0.78</b><span>召回阈值</span></div></div>
+    </div>
+    <div class="tabs" data-tab-group="kbview" role="tablist" aria-label="知识库视图">
+      <button class="tab on" type="button" role="tab" data-tab-group="kbview" data-tab="docs">文档 <span class="count">36</span></button>
+      <button class="tab" type="button" role="tab" data-tab-group="kbview" data-tab="segments">分段 <span class="count">1,842</span></button>
+      <button class="tab" type="button" role="tab" data-tab-group="kbview" data-tab="config">配置</button>
+    </div>
+    <div data-tab-group="kbview" data-tab-panel="docs">
+      <div class="toolbar">
+        <div class="search-field"><span class="ic" data-icon="search"></span><input id="doc-search" type="search" placeholder="搜索文档名称或类型…" aria-label="搜索文档"></div>
+        <div class="spacer"></div>
+        <span class="pill-note" id="doc-count">显示 5 / 5 条 · 共 36 个文档</span>
+        <button class="btn btn-sm btn-primary" type="button" data-perm="knowledge:doc" data-toast="上传文档为演示操作（knowledge:doc）"><span class="ic" data-icon="plus"></span>上传文档</button>
+      </div>
+      <div class="table-wrap">
+        <table class="tbl" id="doc-table">
+          <thead><tr><th>文档</th><th>类型 · 大小</th><th>分段</th><th>解析状态</th><th>更新时间</th><th class="right">操作</th></tr></thead>
+          <tbody>
+<tr>
+  <td><div class="cell-stack"><span class="cell-title">员工手册 2026.pdf</span><span class="cell-desc mono">/kb/product-manual/员工手册 2026.pdf</span></div></td>
+  <td>PDF · 4.8 MB</td><td class="num">86</td><td><span class="badge b-ok"><span class="dot"></span>已完成</span></td><td class="muted">12-15 10:24</td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-toast="预览文档「员工手册 2026.pdf」（演示）">预览</button><button class="btn btn-ghost btn-sm" type="button" data-perm="knowledge:doc" data-toast="已提交重新解析「员工手册 2026.pdf」（演示）">重试</button></div></td>
+</tr><tr>
+  <td><div class="cell-stack"><span class="cell-title">产品白皮书 v3.docx</span><span class="cell-desc mono">/kb/product-manual/产品白皮书 v3.docx</span></div></td>
+  <td>DOCX · 2.1 MB</td><td class="num">64</td><td><span class="badge b-ok"><span class="dot"></span>已完成</span></td><td class="muted">12-15 10:21</td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-toast="预览文档「产品白皮书 v3.docx」（演示）">预览</button><button class="btn btn-ghost btn-sm" type="button" data-perm="knowledge:doc" data-toast="已提交重新解析「产品白皮书 v3.docx」（演示）">重试</button></div></td>
+</tr><tr>
+  <td><div class="cell-stack"><span class="cell-title">安装部署指南.md</span><span class="cell-desc mono">/kb/product-manual/安装部署指南.md</span></div></td>
+  <td>Markdown · 128 KB</td><td class="num">32</td><td><div class="doc-progress"><div class="meter"><i class="w-68"></i></div><span>68%</span></div></td><td class="muted">12-18 09:42</td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-toast="预览文档「安装部署指南.md」（演示）">预览</button><button class="btn btn-ghost btn-sm" type="button" data-perm="knowledge:doc" data-toast="已提交重新解析「安装部署指南.md」（演示）">重试</button></div></td>
+</tr><tr>
+  <td><div class="cell-stack"><span class="cell-title">API 接入说明.pdf</span><span class="cell-desc mono">/kb/product-manual/API 接入说明.pdf</span></div></td>
+  <td>PDF · 1.8 MB</td><td class="num">0</td><td><span class="badge b-neutral">待处理</span></td><td class="muted">12-18 09:40</td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-toast="预览文档「API 接入说明.pdf」（演示）">预览</button><button class="btn btn-ghost btn-sm" type="button" data-perm="knowledge:doc" data-toast="已提交重新解析「API 接入说明.pdf」（演示）">重试</button></div></td>
+</tr><tr>
+  <td><div class="cell-stack"><span class="cell-title">客服 FAQ 汇编.xlsx</span><span class="cell-desc mono">/kb/product-manual/客服 FAQ 汇编.xlsx</span></div></td>
+  <td>XLSX · 640 KB</td><td class="num">48</td><td><span class="badge b-ok"><span class="dot"></span>已完成</span></td><td class="muted">12-14 16:08</td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-toast="预览文档「客服 FAQ 汇编.xlsx」（演示）">预览</button><button class="btn btn-ghost btn-sm" type="button" data-perm="knowledge:doc" data-toast="已提交重新解析「客服 FAQ 汇编.xlsx」（演示）">重试</button></div></td>
+</tr>
+            <tr id="doc-empty" hidden><td colspan="6"><div class="empty-state">没有匹配的文档，请调整关键词后重试。</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div data-tab-group="kbview" data-tab-panel="segments" hidden>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead><tr><th>分段内容</th><th>来源文档</th><th>Token</th><th>状态</th><th class="right">操作</th></tr></thead>
+          <tbody>
+<tr>
+  <td><div class="cell-stack"><span class="cell-title">企业版支持 50 人以上团队，按席位计费，年付享 85 折，并包含专属模型配额与 SSO。</span></div></td>
+  <td class="muted">产品白皮书 v3.docx · 第 12 页</td><td class="num">186</td><td><span class="badge b-ok"><span class="dot"></span>已向量化</span></td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-perm="knowledge:doc" data-toast="编辑分段（演示）">编辑</button><button class="btn btn-ghost btn-sm" type="button" data-perm="knowledge:doc" data-toast="删除分段（演示）" data-warn>删除</button></div></td>
+</tr>
+<tr>
+  <td><div class="cell-stack"><span class="cell-title">从专业版升级到企业版：在控制台点击「版本升级」，确认席位数量后由管理员审批生效。</span></div></td>
+  <td class="muted">安装部署指南.md · 第 3 节</td><td class="num">142</td><td><span class="badge b-ok"><span class="dot"></span>已向量化</span></td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-perm="knowledge:doc" data-toast="编辑分段（演示）">编辑</button><button class="btn btn-ghost btn-sm" type="button" data-perm="knowledge:doc" data-toast="删除分段（演示）" data-warn>删除</button></div></td>
+</tr>
+<tr>
+  <td><div class="cell-stack"><span class="cell-title">企业版提供审计日志、SSO 单点登录与细粒度权限策略，支持按资源与操作级权限码授权。</span></div></td>
+  <td class="muted">员工手册 2026.pdf · 第 28 页</td><td class="num">204</td><td><span class="badge b-ok"><span class="dot"></span>已向量化</span></td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-perm="knowledge:doc" data-toast="编辑分段（演示）">编辑</button><button class="btn btn-ghost btn-sm" type="button" data-perm="knowledge:doc" data-toast="删除分段（演示）" data-warn>删除</button></div></td>
+</tr>
+<tr>
+  <td><div class="cell-stack"><span class="cell-title">退款申请需在订单签收后 7 天内提交；已拆封的软件授权类商品不支持无理由退款。</span></div></td>
+  <td class="muted">售后 FAQ 汇编.xlsx · 第 2 页</td><td class="num">118</td><td><span class="badge b-ok"><span class="dot"></span>已向量化</span></td>
+  <td><div class="row-actions"><button class="btn btn-ghost btn-sm" type="button" data-perm="knowledge:doc" data-toast="编辑分段（演示）">编辑</button><button class="btn btn-ghost btn-sm" type="button" data-perm="knowledge:doc" data-toast="删除分段（演示）" data-warn>删除</button></div></td>
+</tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="foot-note"><span>共 1,842 个分段 · 当前展示前 4 条</span><span>分段大小 512 tokens · 重叠 64 tokens</span></div>
+    </div>
+    <div data-tab-group="kbview" data-tab-panel="config" hidden>
+      <div class="grid-12">
+        <div class="span-6"><div class="kv-row"><span class="k">分块大小</span><span class="v">512 tokens</span></div><div class="kv-row"><span class="k">分段重叠</span><span class="v">64 tokens</span></div><div class="kv-row"><span class="k">解析器</span><span class="v">MinerU / pdfplumber</span></div><div class="kv-row"><span class="k">更新策略</span><span class="v">增量索引</span></div></div>
+        <div class="span-6"><div class="kv-row"><span class="k">向量模型</span><span class="v">bge-m3 · 1024 维</span></div><div class="kv-row"><span class="k">召回 Top-K</span><span class="v">4</span></div><div class="kv-row"><span class="k">重排模型</span><span class="v">bge-reranker-v2-m3</span></div><div class="kv-row"><span class="k">相似度阈值</span><span class="v">0.78</span></div></div>
+      </div>
+      <div class="subtle-note"><span class="ic" data-icon="info"></span><span>修改知识库配置需要 <code>knowledge:update</code>；配置变更在下次检索请求即时生效。</span></div>
+    </div>
+
+    <div class="retrieval-box">
+      <div class="retrieval-title"><h4><span class="ic" data-icon="search"></span>检索测试</h4><span>POST /knowledge-bases/{id}/retrieval-test · 需要 knowledge:search</span></div>
+      <form class="retrieval-bar" id="retrieval-form">
+        <span class="ic q-ic" data-icon="search"></span>
+        <input id="retrieval-input" type="text" value="如何升级到企业版？" aria-label="检索问题">
+        <button class="btn btn-primary btn-sm" id="retrieval-btn" type="submit">检索测试</button>
+      </form>
+      <div class="pipeline">
+        <span class="pipe-step done">查询改写</span><span class="pipe-arrow">→</span>
+        <span class="pipe-step done">向量召回 Top 4</span><span class="pipe-arrow">→</span>
+        <span class="pipe-step done">重排</span><span class="pipe-arrow">→</span>
+        <span class="pipe-step">生成上下文</span>
+        <span class="pill-note" id="retrieval-meta">查询改写 → 向量召回 Top 4 → 重排 → 3 条结果 · 126 ms</span>
+      </div>
+      <div class="retrieval-results">
+        <div class="result-row"><div class="result-score"><b>0.94</b><span>相关度</span></div><div class="result-body"><div class="result-text">企业版支持 50 人以上团队，按席位计费，年付享 85 折；包含<mark>专属模型配额、SSO 与审计日志</mark>。</div><div class="result-src"><code>产品白皮书 v3.docx</code><span>· 第 12 页 · 分段 #0421</span></div></div></div>
+        <div class="result-row"><div class="result-score"><b>0.89</b><span>相关度</span></div><div class="result-body"><div class="result-text">从专业版<mark>升级到企业版</mark>：在控制台点击「版本升级」，确认席位数量后提交，由管理员审批生效。</div><div class="result-src"><code>安装部署指南.md</code><span>· 第 3 节 · 分段 #0128</span></div></div></div>
+        <div class="result-row"><div class="result-score"><b>0.81</b><span>相关度</span></div><div class="result-body"><div class="result-text">企业版提供 <mark>SSO 单点登录、审计日志与细粒度权限策略</mark>，支持按资源与操作级权限码授权。</div><div class="result-src"><code>员工手册 2026.pdf</code><span>· 第 28 页 · 分段 #0906</span></div></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+</div>
+</div>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/knowledge.js"></script>
+</body>
+</html>
