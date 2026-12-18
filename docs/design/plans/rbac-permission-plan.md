@@ -236,7 +236,7 @@
 | `prompt/List.tsx`、`prompt/Create.tsx` | 新建 / 编辑 / 删除 / 发布（含版本回滚） | `prompt:create` / `prompt:update` / `prompt:delete` / `prompt:publish` |
 | `knowledge/List.tsx`、`knowledge/Create.tsx`、`knowledge/Detail.tsx`、`knowledge/Documents.tsx` | 新建 / 编辑 / 删除 / 上传与处理文档 | `knowledge:create` / `knowledge:update` / `knowledge:delete` / `knowledge:doc` |
 | `knowledge/Test.tsx` | 检索测试 | `knowledge:search` |
-| `knowledge/Segments.tsx` | 分段编辑 / 删除（调用 `PUT/DELETE …/segments/{seg_id}`） | `knowledge:doc`（与路由映射表 `:172-173` 一致；operator 持有该码） |
+| `knowledge/Segments.tsx` | 分段编辑（保存，调用 `PUT …/segments/{seg_id}`；页面当前无删除按钮，`DELETE` 端点见路由映射表） | `knowledge:doc`（与路由映射表一致；operator 持有该码） |
 | `tool/List.tsx`、`tool/Create.tsx`、`tool/Detail.tsx` | 新建 / 编辑与启停 / 删除 / 测试 | `tool:create` / `tool:update` / `tool:delete` / `tool:test` |
 
 > 列表页的"进入/查看"入口由路由守卫与菜单过滤保证（对应 `:list` 码）；`Settings.tsx` / `ApiKeys.tsx` / `Audit.tsx` / `Alerts.tsx` / `conversation/*` / `analytics/*` 按 F-C2 默认策略菜单不渲染，其按钮不做权限码改造（二期赋码）。

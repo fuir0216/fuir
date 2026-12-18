@@ -223,7 +223,7 @@ erDiagram
 
 ## 风险与注意
 
-1. **种子不入迁移 → 存量库靠升级路径补跑 `init_data.py`**：PRD §8 定"迁移只加列建表、权限种子由 `init_data.py` 幂等承载"。若 `bootstrap_db.py` 升级路径不跑 `init_data.py`，老库就永远拿不到 32 个新操作码、`*` 行、`user` 角色与 `is_system` 回刷（第一轮审查的高严重度问题）。因此本计划把"升级路径追加一次幂等 `init_data.py`（仅 `alembic_version` 变化时触发）"作为硬要求；入口仍是 `bootstrap_db.py`，用户命令不变，日常启动不重复跑种子（见 Review Focus 3）。
+1. **种子不入迁移 → 存量库靠升级路径补跑 `init_data.py`**：PRD §8 定"迁移只加列建表、权限种子由 `init_data.py` 幂等承载"。若 `bootstrap_db.py` 升级路径不跑 `init_data.py`，老库就永远拿不到 32 个新操作码、`*` 行、`user` 角色与 `is_system` 回刷。因此本计划把"升级路径追加一次幂等 `init_data.py`（仅 `alembic_version` 变化时触发）"作为硬要求；入口仍是 `bootstrap_db.py`，用户命令不变，日常启动不重复跑种子（见 Review Focus 3）。
 2. 历史迁移含 `sa.text('now()')`，SQLite 下空库直接 `alembic upgrade head` 会失败——全新库必须走 `bootstrap_db.py` 的 `init_data.py` + `stamp head` 路径，存量库从上一 revision 增量升级不受影响。
 3. 预留表建了无引用：autogenerate 依赖 `alembic/env.py` 导入、全新库 `create_all` 依赖 `init_data.py` 导入，两处漏一个就会缺表——T1 验收三条路径都含「两张表存在」断言兜底；表名沿用 PRD §11 单数命名。
 4. `ConversationMessage` 不继承 `BaseModel`（无 `updated_at`），是刻意的与 PRD §11 字段表对齐；若执行期误用 `BaseModel`，需回改。
