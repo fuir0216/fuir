@@ -1,0 +1,135 @@
+classDiagram
+    direction TB
+    class User {
+        +bigint id
+        +varchar username
+        +varchar email
+        +bool is_active
+        +bool is_superuser
+        +int failed_attempts
+        +datetime locked_until
+    }
+    class Role {
+        +bigint id
+        +varchar code
+        +varchar name
+        +bool is_system
+    }
+    class Permission {
+        +bigint id
+        +varchar code
+        +varchar name
+    }
+    class ModelProvider {
+        +bigint id
+        +varchar name
+        +varchar type
+        +varchar status
+        +varchar endpoint
+    }
+    class LLMModel {
+        +bigint id
+        +varchar name
+        +varchar model_id
+        +int context_length
+        +decimal input_price
+        +decimal output_price
+        +bool is_default
+    }
+    class Agent {
+        +bigint id
+        +varchar name
+        +varchar type
+        +varchar status
+        +json config
+        +varchar version
+        +decimal success_rate
+        +varchar created_by
+    }
+    class AgentVersion {
+        +bigint id
+        +varchar version
+        +json config
+        +bool is_current
+        +datetime published_at
+    }
+    class Prompt {
+        +bigint id
+        +varchar name
+        +varchar category
+        +json tags
+        +text content
+        +json variables
+        +varchar version
+        +varchar status
+    }
+    class PromptVersion {
+        +bigint id
+        +varchar version
+        +text content
+        +bool is_current
+        +datetime published_at
+    }
+    class KnowledgeBase {
+        +bigint id
+        +varchar name
+        +varchar status
+        +int document_count
+        +int segment_count
+        +varchar embedding_model
+        +varchar retrieval_strategy
+        +int top_k
+    }
+    class Document {
+        +bigint id
+        +varchar file_name
+        +varchar file_type
+        +varchar status
+        +int segment_count
+        +int word_count
+    }
+    class Segment {
+        +bigint id
+        +int position
+        +text content
+        +int token_count
+        +int hit_count
+    }
+    class Tool {
+        +bigint id
+        +varchar name
+        +varchar type
+        +varchar status
+        +json config
+        +json function_definition
+    }
+    class Conversation {
+        +bigint id
+        +varchar status
+        +varchar title
+    }
+    class ConversationMessage {
+        +bigint id
+        +varchar role
+        +text content
+        +int token_count
+        +decimal cost
+    }
+
+    User "1" --> "0..*" Role : 拥有角色 · 多对多
+    Role "1" --> "0..*" Permission : 绑定权限 · 多对多
+    ModelProvider "1" --> "0..*" LLMModel : 提供模型
+    LLMModel "1" --> "0..*" Agent : 被 Agent 选用
+    Agent "1" --> "0..*" AgentVersion : 版本快照
+    Prompt "1" --> "0..*" PromptVersion : 版本快照
+    KnowledgeBase "1" --> "0..*" Document : 包含文档
+    Document "1" --> "0..*" Segment : 切分为分段
+    KnowledgeBase "1" --> "0..*" Segment : 归属分段
+    Agent "1" --> "0..*" Conversation : 承载会话（预留）
+    User "1" --> "0..*" Conversation : 参与会话（预留）
+    Conversation "1" --> "0..*" ConversationMessage : 包含消息（预留）
+    User "1" --> "0..*" Agent : 创建（弱关联，无 FK）
+    Agent "1" ..> "0..*" Tool : 工具调用（规划，无 FK）
+
+    note for Tool "独立实体，当前无外键关系，二期与 Agent 编排关联"
+    note for User "V2 新增 failed_attempts / locked_until，锁定状态以数据库为唯一权威"

@@ -1,0 +1,214 @@
+erDiagram
+    USERS {
+        bigint id PK "主键，自增"
+        varchar_50 username UK "用户名"
+        varchar_100 email UK "邮箱"
+        varchar_255 hashed_password "bcrypt 哈希"
+        bool is_active "默认 1"
+        bool is_superuser "默认 0，权限直通"
+        datetime last_login "可空"
+        int failed_attempts "默认 0（V2）"
+        datetime locked_until "可空（V2）"
+        datetime created_at
+        datetime updated_at
+    }
+    ROLES {
+        bigint id PK "主键，自增"
+        varchar_100 code UK "admin / operator / user"
+        varchar_100 name "角色名称"
+        varchar_200 description "可空"
+        bool is_system "默认 0，内置禁删（V2）"
+        datetime created_at
+        datetime updated_at
+    }
+    PERMISSIONS {
+        bigint id PK "主键，自增"
+        varchar_100 code UK "权限码，唯一"
+        varchar_100 name "权限名称"
+        varchar_200 description "可空"
+        datetime created_at
+        datetime updated_at
+    }
+    USER_ROLES {
+        bigint user_id PK,FK "FK -> users.id，CASCADE"
+        bigint role_id PK,FK "FK -> roles.id，CASCADE"
+    }
+    ROLE_PERMISSIONS {
+        bigint role_id PK,FK "FK -> roles.id，CASCADE"
+        bigint permission_id PK,FK "FK -> permissions.id，CASCADE"
+    }
+    MODEL_PROVIDERS {
+        bigint id PK "主键，自增"
+        varchar_100 name "供应商名称"
+        varchar_50 type "openai/anthropic/aliyun/..."
+        varchar_50 status "默认 disconnected"
+        varchar_500 endpoint "API 端点"
+        text api_key "加密存储，可空"
+        varchar_500 description "可空"
+        datetime created_at
+        datetime updated_at
+    }
+    MODELS {
+        bigint id PK "主键，自增"
+        varchar_100 name "显示名称"
+        varchar_100 model_id UK "模型标识符"
+        bigint provider_id FK "FK -> model_providers.id，CASCADE"
+        varchar_500 capabilities "能力标签，逗号分隔"
+        int context_length "默认 4096"
+        varchar_50 status "默认 available"
+        decimal_10_6 input_price "默认 0"
+        decimal_10_6 output_price "默认 0"
+        varchar_10 currency "默认 USD"
+        bool is_default "默认 0"
+        text description "可空"
+        datetime created_at
+        datetime updated_at
+    }
+    AGENTS {
+        bigint id PK "主键，自增"
+        varchar_200 name "Agent 名称"
+        text description "可空"
+        varchar_50 type "conversation/tool/analysis/..."
+        varchar_50 status "默认 draft"
+        bigint model_id FK "FK -> models.id，SET NULL"
+        json config "Agent 完整配置"
+        decimal_5_2 success_rate "默认 0"
+        int call_count_7d "默认 0"
+        varchar_50 version "默认 v0.1"
+        varchar_100 created_by "用户名，弱关联无 FK"
+        datetime created_at
+        datetime updated_at
+    }
+    AGENT_VERSIONS {
+        bigint id PK "主键，自增"
+        bigint agent_id FK "FK -> agents.id，CASCADE"
+        varchar_50 version "版本号"
+        json config "配置快照"
+        varchar_500 changelog "可空"
+        bool is_current "默认 0"
+        varchar_100 published_by "可空"
+        datetime published_at "可空"
+        datetime created_at
+        datetime updated_at
+    }
+    PROMPTS {
+        bigint id PK "主键，自增"
+        varchar_200 name "Prompt 名称"
+        varchar_500 description "可空"
+        varchar_50 category "默认 general"
+        json tags "JSON 数组"
+        text content "正文内容"
+        json variables "变量定义 JSON 数组"
+        varchar_50 version "默认 v0.1"
+        varchar_50 status "draft/published"
+        varchar_100 created_by "可空"
+        datetime created_at
+        datetime updated_at
+    }
+    PROMPT_VERSIONS {
+        bigint id PK "主键，自增"
+        bigint prompt_id FK "FK -> prompts.id，CASCADE"
+        varchar_50 version "版本号"
+        text content "内容快照"
+        varchar_500 changelog "可空"
+        bool is_current "默认 0"
+        varchar_100 published_by "可空"
+        datetime published_at "可空"
+        datetime created_at
+        datetime updated_at
+    }
+    KNOWLEDGE_BASES {
+        bigint id PK "主键，自增"
+        varchar_200 name "知识库名称"
+        varchar_500 description "可空"
+        varchar_50 status "默认 empty"
+        int document_count "默认 0"
+        int segment_count "默认 0"
+        varchar_100 embedding_model "默认 text-embedding-ada-002"
+        varchar_20 chunk_method "默认 fixed"
+        int chunk_size "默认 500"
+        int chunk_overlap "默认 50"
+        varchar_20 retrieval_strategy "默认 hybrid"
+        int top_k "默认 5"
+        float similarity_threshold "默认 0.7"
+        varchar_100 created_by "可空"
+        datetime created_at
+        datetime updated_at
+    }
+    DOCUMENTS {
+        bigint id PK "主键，自增"
+        bigint knowledge_base_id FK "FK -> knowledge_bases.id，CASCADE"
+        varchar_500 file_name "文件名"
+        varchar_50 file_type "pdf/docx/md/..."
+        varchar_50 file_size "展示用，如 4.2 KB"
+        varchar_1000 minio_path "对象存储路径"
+        varchar_50 status "默认 pending"
+        int segment_count "默认 0"
+        int word_count "默认 0"
+        text error_message "可空"
+        varchar_100 uploaded_by "可空"
+        datetime processed_at "可空"
+        datetime created_at
+        datetime updated_at
+    }
+    SEGMENTS {
+        bigint id PK "主键，自增"
+        bigint knowledge_base_id FK "FK -> knowledge_bases.id，CASCADE"
+        bigint document_id FK "FK -> documents.id，CASCADE"
+        int position "文档内序号，从 1 起"
+        text content "分段内容"
+        int word_count "默认 0"
+        int token_count "默认 0"
+        int hit_count "默认 0"
+        datetime created_at
+        datetime updated_at
+    }
+    TOOLS {
+        bigint id PK "主键，自增"
+        varchar_200 name UK "工具名称，唯一"
+        text description "可空"
+        varchar_50 type "builtin/http_api/custom_function"
+        varchar_50 status "默认 disabled"
+        json config "工具配置"
+        json function_definition "Function Calling 定义"
+        int call_count_7d "默认 0"
+        decimal_5_2 success_rate "默认 0"
+        int avg_latency "默认 0"
+        varchar_100 created_by "可空"
+        datetime created_at
+        datetime updated_at
+    }
+    CONVERSATION {
+        bigint id PK "主键，自增"
+        bigint agent_id FK "FK -> agents.id，RESTRICT"
+        bigint user_id FK "FK -> users.id，RESTRICT"
+        varchar_20 status "默认 inactive，预留"
+        varchar_200 title "可空"
+        datetime created_at
+        datetime updated_at
+    }
+    CONVERSATION_MESSAGE {
+        bigint id PK "主键，自增"
+        bigint conversation_id FK "FK -> conversation.id，RESTRICT"
+        varchar_20 role "user / assistant"
+        text content "消息内容"
+        int token_count "默认 0"
+        decimal_10_4 cost "默认 0，费用"
+        datetime created_at "无 updated_at"
+    }
+
+    USERS ||--o{ USER_ROLES : "拥有"
+    ROLES ||--o{ USER_ROLES : "授予"
+    ROLES ||--o{ ROLE_PERMISSIONS : "绑定"
+    PERMISSIONS ||--o{ ROLE_PERMISSIONS : "被授予"
+    MODEL_PROVIDERS ||--o{ MODELS : "提供"
+    MODELS |o--o{ AGENTS : "被选用 (SET NULL)"
+    AGENTS ||--o{ AGENT_VERSIONS : "版本快照"
+    PROMPTS ||--o{ PROMPT_VERSIONS : "版本快照"
+    KNOWLEDGE_BASES ||--o{ DOCUMENTS : "包含"
+    KNOWLEDGE_BASES ||--o{ SEGMENTS : "归属"
+    DOCUMENTS ||--o{ SEGMENTS : "切分"
+    AGENTS ||--o{ CONVERSATION : "会话 (预留)"
+    USERS ||--o{ CONVERSATION : "发起 (预留)"
+    CONVERSATION ||--o{ CONVERSATION_MESSAGE : "消息 (预留)"
+    USERS |o..o{ AGENTS : "created_by 弱关联（无 FK）"
