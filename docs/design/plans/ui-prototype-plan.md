@@ -33,7 +33,7 @@
 | 中央占位 | 盾牌/锁图标 + 大标题"无权限访问" + 副文案"你缺少该操作所需的权限，请联系管理员" + **所需权限码**展示区（默认 mock：`agent:delete`） |
 | 操作 | "返回工作台"按钮（跳 `v1_dashboard.html`）、"申请权限"按钮（置灰 + tooltip"本期不提供"） |
 | 边界 | URL `?perm=xxx` 改变所需码展示（演示用，原生 JS 读 query）：缺省/空值 → 默认 `agent:delete`；值在 PRD §6.1 权限码表内 → 展示该码；格式不符或不在码表 → 回退默认 `agent:delete` 并 `console.warn`（不报错、不空白） |
-| mock 三档（演示用） | `agent:delete`（operator 有、user 无）、`model:delete`（operator 无、user 无）、`role:manage`（operator/user 均无） |
+| mock 三档（演示用） | `agent:delete`（operator 有、user 无）、`model:delete`（operator 有、user 无）、`role:manage`（operator/user 均无） |
 
 ### 2. `docs/ui/v9_system.html`（扩展）— 权限管理区块增强
 
@@ -44,10 +44,10 @@
 | 区域 | 内容 |
 |------|------|
 | 标签页 | 区块顶部两个 tab："权限列表"（默认）与"角色×权限矩阵"，原生 JS 切换，沿用 v9 现有卡片/表格样式 |
-| 权限列表（按模块分组） | 按 9 个模块分组（user / role / permission / agent / model / provider / prompt / knowledge / tool），组头显示模块名 + 该模块权限码数量（user 5、role 3、permission 2、agent 6、model 5、provider 2、prompt 5、knowledge 6、tool 5，合计 39 个操作码）；行内列与现有 `Permissions.tsx` 表格一致：ID / 模块 Badge / 权限编码 / 权限名称 / 描述 / 操作（编辑、删除置灰示意）；5 个存量通配码（`agent:*` `model:*` `prompt:*` `knowledge:*` `tool:*`）单独置于列表末尾"存量兼容"组并标注"通配码，V2 保留兼容" |
+| 权限列表（按模块分组） | 按 9 个模块分组（user / role / permission / agent / model / provider / prompt / knowledge / tool），组头显示模块名 + 该模块权限码数量（user 5、role 3、permission 2、agent 6、model 5、provider 2、prompt 5、knowledge 6、tool 5，合计 39 个操作码）；行内列与现有 `Permissions.tsx` 表格一致：ID / 模块 Badge / 权限编码 / 权限名称 / 描述 / 操作（编辑、删除置灰示意）；列表末尾另设两组：**"存量兼容"组**（5 个模块通配码 `agent:*` `model:*` `prompt:*` `knowledge:*` `tool:*`，标注"通配码，V2 保留兼容"）与**"全局"组**（1 行 `*` / 全部权限，标注"全局通配，admin 持有"）；合计 **45 行**（39 操作码 + 5 通配 + 1 `*`） |
 | 模块色表（补齐 4 个缺失模块） | 现有 `Permissions.tsx` 的 `MODULE_COLORS` 仅覆盖 agent/model/prompt/knowledge/tool/conversation/analytics/system，**缺 user/role/permission/provider**；原型与 React 统一采用下表：user=indigo、role=teal、permission=rose、agent=blue、model=purple、provider=lime、prompt=yellow、knowledge=green、tool=orange、conversation=pink、analytics=cyan、system=red、其他=gray（Tailwind 语义 `bg-{color}-100 text-{color}-700`） |
-| 角色×权限矩阵 | 第二个 tab：行=权限（按模块分组、可折叠，组头显示"模块名 + 已勾选数/总数"），列=角色（admin / operator / user）；单元格 checkbox 可勾选（mock，不持久化）。初始勾选状态严格按 PRD §6.6：admin 全勾且 `disabled` 并带"内置"标记；operator 勾 26 码（9 个 `:list` + agent:create/update/delete/publish/test + model:create/update/delete/test + prompt:create/update/publish + knowledge:create/doc/search + tool:create/test）；user 勾 11 码（9 个 `:list` + knowledge:search + tool:test） |
-| 操作按钮 | 区块内"删除角色"示意按钮在 `is_system=true` 角色（admin/operator/user）上置灰 + tooltip"内置角色不可删除"；右上角"以 operator 身份预览"开关开启后，仅将**本区块内**的写操作按钮（新建/编辑/保存/删除）置灰，直观演示 F-C3 按钮收敛 |
+| 角色×权限矩阵 | 第二个 tab：行=权限（顶部固定 1 行全局 `*` + 按模块分组可折叠的 39 个操作码，组头显示"模块名 + 已勾选数/总数"），列=角色（admin / operator / user）；单元格 checkbox 可勾选（mock，不持久化）。初始勾选状态严格按 PRD §6.6：admin 勾满矩阵全部 40 行（`*` 行 + 39 操作码）且 `disabled` 并带"内置"标记；operator 勾 26 码（9 个 `:list` + agent:create/update/delete/publish/test + model:create/update/delete/test + prompt:create/update/publish + knowledge:create/doc/search + tool:create/test），不勾 `*` 行；user 勾 11 码（9 个 `:list` + knowledge:search + tool:test）。**矩阵行只含 `*` 行 + 39 个操作码**；5 个存量通配码（`agent:*` 等）不在矩阵行内（§6.6 未将其分配给 operator/user，仅 admin 的种子绑定含这 5 行，只在"权限列表"的"存量兼容"组展示） |
+| 操作按钮 | 区块内"删除角色"示意按钮在 `is_system=true` 角色（admin/operator/user）上置灰 + tooltip"内置角色不可删除"；右上角"以 operator 身份预览"开关开启后，仅将**本区块内**的写操作按钮（新建/编辑/保存/删除）置灰，**矩阵单元格 checkbox 同步禁用**（operator 的 26 码不含 `role:manage` / `permission:manage`，不能改角色权限），置灰元素 tooltip 标注缺失权限码（如"缺 role:manage"）。**作用域仅限本区块**，不代表 operator 在其他模块全站只读（operator 在其他模块拥有各自写权限） |
 
 ## 数据库设计
 
@@ -66,7 +66,7 @@
 
 1. **直接访问 URL**：`?perm=` 缺省、空值、非法值时 v10 回退默认 `agent:delete` 且「返回工作台」跳转仍可用，无 JS 异常。
 2. **视觉一致性**：v10 与 v1、v9 扩展区块与 v9 的侧边栏、CSS 变量、字号、间距、表格样式保持一致；PC 布局下不出现错位。
-3. **矩阵数据准确**：mock 勾选态与 PRD §6.6 逐项一致——admin 全勾置灰（39/39）、operator 26 码、user 11 码；不得多勾（如给 operator 勾 `role:manage`、`user:assign`、`model:delete`）或少勾。
+3. **矩阵数据准确**：mock 勾选态与 PRD §6.6 逐项一致——admin 全勾置灰（`*` 行 + 39 操作码 = 40 行）、operator 26 码、user 11 码；不得多勾（如给 operator 勾 `role:manage`、`user:assign`、`role:assign`）或少勾（如漏勾 operator 的 `model:delete`、`agent:delete`、`agent:test`、`model:test`）。
 4. **预览开关副作用**：「以 operator 身份预览」只影响新增权限管理区块内的按钮状态，不得改写既有 6 张总览卡片、活跃告警表、最近操作记录。
 5. **文案与权限码**：原型中的权限码与 `rbac-permission-plan.md` 权限码表逐字一致，无 `kb`、`:read` 等非规范前缀残留。
 6. **既有内容不回归**：v9 原有 DOM（6 卡片、2 张表）与样式保持，仅"角色权限"卡片改为滚动定位。
@@ -80,8 +80,8 @@
   - 按上文"1."规格；`?perm=` 参数解析与回退规则；mock 所需码三档（`agent:delete` / `model:delete` / `role:manage`）。
   - 验收：浏览器打开无 JS 报错；侧边栏、CSS 变量与 v1/v9 一致；非法 `?perm=` 回退默认。
 - [ ] **T3 扩展 `v9_system.html` 权限管理区块**
-  - 按上文"2."规格：新增 `<section id="rbac-permissions">` 于卡片 `div.grid` 之后、活跃告警表之前；两个标签页；权限列表 9 模块分组（39 操作码 + 存量通配组）；角色×权限矩阵按 PRD §6.6 初始化（admin 39 勾且置灰、operator 26、user 11）。
-  - 验收：既有 6 卡片 / 活跃告警表 / 最近操作记录保持原样；"角色权限"卡片点击滚动到区块；preview 开关切换后仅本区块写按钮置灰。
+  - 按上文"2."规格：新增 `<section id="rbac-permissions">` 于卡片 `div.grid` 之后、活跃告警表之前；两个标签页；权限列表 9 模块分组（39 操作码 + 存量通配 5 + 全局 `*` 1 行 = 45 行）；角色×权限矩阵按 PRD §6.6 初始化（admin `*` 行 + 39 操作码全勾置灰、operator 26、user 11）。
+  - 验收：既有 6 卡片 / 活跃告警表 / 最近操作记录保持原样；"角色权限"卡片点击滚动到区块；preview 开关开启后仅本区块写按钮与矩阵 checkbox 置灰/禁用（tooltip 标注缺失码），关闭后恢复；三者之外的既有 DOM 不受开关影响。
 - [ ] **T4 一致性自查 + 提交**
   - 自查两页与 v1/v9 体系的视觉一致性（对照 T1 基准清单逐项打勾），逐项核对矩阵勾选数与权限码表；走 `/rongchuang-review-commit-push`，commit 消息按项目约定由用户指定。
 

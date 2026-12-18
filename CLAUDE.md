@@ -31,6 +31,7 @@
 | 生成数据库迁移 | `alembic revision --autogenerate -m "msg"` |
 | 应用数据库迁移 | `alembic upgrade head`（`env.py` 复用 `settings.DATABASE_URL`） |
 | 启动可选基础设施 | `docker compose -f docker/docker-compose.yaml up -d` |
+| 审核→提交→推送（交付全部产物） | `/rongchuang-review-commit-push`（见下方「审核与交付流程」） |
 
 ### 代码风格与命名约定
 
@@ -48,7 +49,18 @@
 - 后端：pytest + pytest-asyncio，测试在 `test/`；异步测试需 `@pytest.mark.asyncio` 装饰器（无全局 pytest 配置文件）
 - 前端：暂未配置测试运行器 (Vitest/Jest 尚未引入)
 
-### 提交与 PR 规范
+### 审核与交付流程（所有产物必经 · 项目级通用）
+
+**本项目所有生成的产物（代码、文档、PRD 等）在交付前一律走完以下三步，统一由一条命令触发：`/rongchuang-review-commit-push`**（实现在 `.claude/commands/rongchuang-review-commit-push.md`）。**用户今后只需输入这一条命令，即视为要求完整执行下述三步，无需再逐条说明。**
+
+1. **并行双审**：用两个子智能体**并行（同时派发）**审核，二者缺一不可：
+   - **AI-Review-Agent**：工作内容为「**你帮我审查一遍**」——AI 视角审查（正确性、规范符合度、遗漏、缺陷）。
+   - **My-Review-Agent**：工作内容为「**我自己审查一遍**」——站在用户（项目所有者）视角审查（需求符合度、范围、文档质量与读者适配）。
+   - 两份发现合并后一次性呈现给用户裁决；高严重度发现未经用户放行不得进入提交。
+2. **本地提交**：审查通过后，所有产物**必须提交到本地 git 仓库**，**commit 消息一律由用户指定**（单行中文摘要，AI 不得自拟；严禁把 `chenguang.db`、`.env`、密钥类文件一并提交）。
+3. **推送 GitHub（强制）**：本地提交成功后**必须 push 到远程 GitHub 仓库**。当前 `origin` 为 gitee（`gitee.com/leifengyang/chenguang-agent-platform`），并非 GitHub：执行时若 GitHub remote 不存在，先与用户确认 GitHub 仓库地址，再添加/切换 remote 后推送；确认前不得擅自推送到 gitee 充当交付。
+
+## 提交与 PR 规范
 
 提交为单行中文摘要（如 "知识库文件上传完成"、"rbac 模块基础功能完成"）。分支命名 `Feat_xxx`；PR 流程：Fork → 功能分支 → 提交 → 创建 PR。
 
